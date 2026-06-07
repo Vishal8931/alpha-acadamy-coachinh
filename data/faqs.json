@@ -1,0 +1,22 @@
+[
+  {
+    "id": "faq_1",
+    "question": "Does the Academy provide online as well as offline modules?",
+    "answer": "Yes, we operate high-tech smart classrooms at our physical facility, as well as live streaming and class recording modules online. You can choose either path during student registration or even opt for our hybrid format."
+  },
+  {
+    "id": "faq_2",
+    "question": "How frequently are mock tests conducted?",
+    "answer": "We conduct chapter-wise unit assessments every fortnight and comprehensive CBT (Computer-Based Test) mock papers once a month. As competitive exams approach, testing intervals shorten to a weekly rhythm."
+  },
+  {
+    "id": "faq_3",
+    "question": "Is there a facility for individual student tracking?",
+    "answer": "Absolutely. Every student has a personal dashboard in our application. Our system tracks test performance metrics, attendance, homework completions, and reports this directly to parent accounts via a dynamic scorecard portal."
+  },
+  {
+    "id": "faq_4",
+    "question": "What is your fee refund policy?",
+    "answer": "We provide a 100% free demo period of three calendar classes. If you choose to officially enroll and wish to exit afterwards, refunds are processed on a pro-rata basis within the first 14 days of formal fee submission."
+  }
+]

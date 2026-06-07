@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alpha Academy Program Finder - Use our interactive 30-second wizard to find your perfect coaching track.">
+    <title>Program Finder | Alpha Academy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="site-logo">
+                <span class="logo-text" id="brand-text">ALPHA <span class="accent-text" id="brand-accent">ACADEMY</span></span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Icon -->
+            <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
+                <i class="bx bx-menu-alt-right"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="whats-new.html" class="nav-link">What's New</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="materials.html" class="nav-link">Study Material</a></li>
+                    <li><a href="finder.html" class="nav-link active">Program Finder</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact & FAQs</a></li>
+                    <li><a href="practice.html" class="nav-link">Practice Portal</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="bx bx-sun sun-icon"></i>
+                    <i class="bx bx-moon moon-icon"></i>
+                </button>
+                <a href="finder.html" class="btn btn-primary nav-cta">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding-top: 80px;">
+        
+        <!-- Interactive Section: Program Finder -->
+        <section class="finder-section" id="finder">
+            <div class="container">
+                <div class="section-header reveal active">
+                    <span class="badge">STUDENT WIZARD</span>
+                    <h2 class="section-title">Find Your Perfect Academic Track</h2>
+                    <p class="section-subtitle">Take our quick 30-second quiz to determine the best program, timeline, and dynamic fee estimation tailored for your academic goal.</p>
+                </div>
+
+                <div class="finder-box glass-card reveal active" style="max-width: 800px; margin: 0 auto;">
+                    <!-- Quiz Progress Tracker -->
+                    <div class="quiz-progress-bar">
+                        <div class="progress-fill" id="quiz-progress"></div>
+                        <div class="progress-steps">
+                            <span class="step-dot active" data-step="1">1</span>
+                            <span class="step-dot" data-step="2">2</span>
+                            <span class="step-dot" data-step="3">3</span>
+                            <span class="step-dot" data-step="4">4</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1 Content -->
+                    <div class="quiz-step active" id="step-1">
+                        <h3>Step 1: Select Your Current Class/Grade</h3>
+                        <p class="step-instruction">Tell us where you are in your academic journey.</p>
+                        <div class="option-grid">
+                            <div class="quiz-option" data-value="junior" data-field="grade">
+                                <i class="bx bx-smile option-icon"></i>
+                                <h4>Junior High (Class 8-10)</h4>
+                                <p>Focus on foundation, NTSE & Board basics</p>
+                            </div>
+                            <div class="quiz-option" data-value="senior" data-field="grade">
+                                <i class="bx bx-rocket option-icon"></i>
+                                <h4>Senior High (Class 11-12)</h4>
+                                <p>Focus on Board exams and core subjects</p>
+                            </div>
+                            <div class="quiz-option" data-value="repeater" data-field="grade">
+                                <i class="bx bx-target-lock option-icon"></i>
+                                <h4>Dropper / Focus Batch</h4>
+                                <p>Entire focus on Competitive examinations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 Content -->
+                    <div class="quiz-step" id="step-2">
+                        <h3>Step 2: Choose Your Core Focus Target</h3>
+                        <p class="step-instruction">What is the primary target you want to crack?</p>
+                        <div class="option-grid">
+                            <div class="quiz-option" data-value="boards" data-field="goal">
+                                <i class="bx bx-book-bookmark option-icon"></i>
+                                <h4>School Boards Masterclass</h4>
+                                <p>Target 95%+ in school state/CBSE exams</p>
+                            </div>
+                            <div class="quiz-option" data-value="jee" data-field="goal">
+                                <i class="bx bx-math option-icon"></i>
+                                <h4>IIT-JEE Engineering Prep</h4>
+                                <p>For JEE Main & Advanced admission</p>
+                            </div>
+                            <div class="quiz-option" data-value="neet" data-field="goal">
+                                <i class="bx bx-dna option-icon"></i>
+                                <h4>NEET Medical Pathway</h4>
+                                <p>Complete preparation for medical entrance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 Content -->
+                    <div class="quiz-step" id="step-3">
+                        <h3>Step 3: Select Class Schedule Type</h3>
+                        <p class="step-instruction">Choose a structure that matches your current routine.</p>
+                        <div class="option-grid">
+                            <div class="quiz-option" data-value="weekday" data-field="schedule">
+                                <i class="bx bx-calendar option-icon"></i>
+                                <h4>Weekday Regular</h4>
+                                <p>3 classes a week (Mon, Wed, Fri after school)</p>
+                            </div>
+                            <div class="quiz-option" data-value="weekend" data-field="schedule">
+                                <i class="bx bx-calendar-star option-icon"></i>
+                                <h4>Weekend Intensive</h4>
+                                <p>Saturday & Sunday longer batches + doubts</p>
+                            </div>
+                            <div class="quiz-option" data-value="hybrid" data-field="schedule">
+                                <i class="bx bx-laptop option-icon"></i>
+                                <h4>Hybrid / Live Online</h4>
+                                <p>Flexible live streams with offline mock tests</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 Content: Results -->
+                    <div class="quiz-step" id="step-4">
+                        <div class="result-display text-center">
+                            <i class="bx bx-party celebratory-icon"></i>
+                            <h3>Your Custom Recommended Plan is Ready!</h3>
+                            
+                            <div class="recommended-card">
+                                <h4 id="rec-course-title">Alpha Foundation Regular</h4>
+                                <p id="rec-course-desc">Best matches your Grade 9 profile targeting board exams.</p>
+                                
+                                <div class="rec-details-grid">
+                                    <div class="rec-stat">
+                                        <span class="label">Frequency</span>
+                                        <span class="value" id="rec-freq">3 Days/Week</span>
+                                    </div>
+                                    <div class="rec-stat">
+                                        <span class="label">Estimated Fee</span>
+                                        <span class="value accent-text" id="rec-fee">$90/month</span>
+                                    </div>
+                                    <div class="rec-stat">
+                                        <span class="label">Next Batch Starts</span>
+                                        <span class="value" id="rec-date">June 5, 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-actions">
+                                <button class="btn btn-secondary" id="restart-quiz-btn"><i class="bx bx-undo"></i> Start Over</button>
+                                <button class="btn btn-primary" id="claim-quiz-btn"><i class="bx bx-gift"></i> Book Free Demo Class</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation buttons -->
+                    <div class="quiz-navigation" id="quiz-nav-buttons">
+                        <button class="btn btn-outline" id="prev-btn" disabled><i class="bx bx-chevron-left"></i> Back</button>
+                        <button class="btn btn-primary" id="next-btn" disabled>Next Step <i class="bx bx-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="footer-logo">
+                    <span class="logo-text" id="footer-brand-text">ALPHA <span class="accent-text" id="footer-brand-accent">ACADEMY</span></span>
+                </a>
+                <p class="brand-desc">Shaping future doctors, engineers, and board toppers with structured educational programs, mock testing engines, and expert counseling.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="bx bxl-youtube"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="whats-new.html">What's New</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="materials.html">Study Material</a></li>
+                    <li><a href="finder.html">Program Finder</a></li>
+                    <li><a href="practice.html">Practice Portal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Academic Tracks</h4>
+                <ul>
+                    <li><a href="courses.html">Advanced Physics</a></li>
+                    <li><a href="courses.html">Higher Mathematics</a></li>
+                    <li><a href="courses.html">Alpha Foundation</a></li>
+                    <li><a href="courses.html">IIT-JEE Elite Prep</a></li>
+                    <li><a href="courses.html">NEET Medical Prep</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to get monthly notes, exam alerts, and educational newsletters.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your Email address" required aria-label="Email address">
+                    <button type="submit" aria-label="Subscribe"><i class="bx bx-paper-plane"></i></button>
+                </form>
+                <span class="newsletter-success" id="newsletter-success">Subscribed successfully!</span>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Alpha Academy. All Rights Reserved. Designed for premium scholastic coaching.</p>
+            <a href="index.html" class="back-to-top" id="back-to-top-btn" aria-label="Back to Top"><i class="bx bx-up-arrow-alt"></i></a>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

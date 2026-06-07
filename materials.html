@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alpha Academy Study Materials - Download free worksheets, Mock examinations, formula books, and syllabus notes.">
+    <title>Study Material | Alpha Academy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="site-logo">
+                <span class="logo-text" id="brand-text">ALPHA <span class="accent-text" id="brand-accent">ACADEMY</span></span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Icon -->
+            <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
+                <i class="bx bx-menu-alt-right"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="whats-new.html" class="nav-link">What's New</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="materials.html" class="nav-link active">Study Material</a></li>
+                    <li><a href="finder.html" class="nav-link">Program Finder</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact & FAQs</a></li>
+                    <li><a href="practice.html" class="nav-link">Practice Portal</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="bx bx-sun sun-icon"></i>
+                    <i class="bx bx-moon moon-icon"></i>
+                </button>
+                <a href="finder.html" class="btn btn-primary nav-cta">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding-top: 80px;">
+        
+        <!-- Study Material Downloads Section -->
+        <section class="materials-section" id="materials">
+            <div class="container">
+                <div class="section-header reveal active">
+                    <span class="badge">STUDY RESOURCES</span>
+                    <h2 class="section-title">Free Study Materials & Worksheets</h2>
+                    <p class="section-subtitle">Access free sample mock exams, syllabus books, and notes published by our faculty.</p>
+                    
+                    <div class="material-search-row" style="display: flex; gap: 1rem; max-width: 600px; margin: 2rem auto 0 auto; flex-wrap: wrap;">
+                        <div class="input-wrapper" style="flex: 2; min-width: 250px;">
+                            <i class="bx bx-search input-icon" style="top: 50%;"></i>
+                            <input type="text" id="material-search-input" placeholder="Search study materials by name..." style="padding-left: 2.75rem;">
+                        </div>
+                        <div class="input-wrapper" style="flex: 1; min-width: 150px;">
+                            <i class="bx bx-filter-alt input-icon" style="top: 50%;"></i>
+                            <select id="material-subject-select" style="padding-left: 2.75rem;">
+                                <option value="all">All Subjects</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="English">English</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="materials-grid" id="materials-grid-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                    <!-- Dynamic materials will be injected here -->
+                </div>
+                
+                <div class="empty-state" id="materials-student-empty" style="display: none; text-align: center; padding: 3rem 0; color: var(--text-muted);">
+                    <i class="bx bx-file" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>No study sheets matching search.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="footer-logo">
+                    <span class="logo-text" id="footer-brand-text">ALPHA <span class="accent-text" id="footer-brand-accent">ACADEMY</span></span>
+                </a>
+                <p class="brand-desc">Shaping future doctors, engineers, and board toppers with structured educational programs, mock testing engines, and expert counseling.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="bx bxl-youtube"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="whats-new.html">What's New</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="materials.html">Study Material</a></li>
+                    <li><a href="finder.html">Program Finder</a></li>
+                    <li><a href="practice.html">Practice Portal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Academic Tracks</h4>
+                <ul>
+                    <li><a href="courses.html">Advanced Physics</a></li>
+                    <li><a href="courses.html">Higher Mathematics</a></li>
+                    <li><a href="courses.html">Alpha Foundation</a></li>
+                    <li><a href="courses.html">IIT-JEE Elite Prep</a></li>
+                    <li><a href="courses.html">NEET Medical Prep</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to get monthly notes, exam alerts, and educational newsletters.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your Email address" required aria-label="Email address">
+                    <button type="submit" aria-label="Subscribe"><i class="bx bx-paper-plane"></i></button>
+                </form>
+                <span class="newsletter-success" id="newsletter-success">Subscribed successfully!</span>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Alpha Academy. All Rights Reserved. Designed for premium scholastic coaching.</p>
+            <a href="index.html" class="back-to-top" id="back-to-top-btn" aria-label="Back to Top"><i class="bx bx-up-arrow-alt"></i></a>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

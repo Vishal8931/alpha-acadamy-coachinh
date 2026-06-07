@@ -1,0 +1,19 @@
+{
+  "name": "alpha-academy",
+  "version": "1.0.0",
+  "description": "Premium backend for Alpha Academy coaching website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "multer": "^2.1.1",
+    "xss": "^1.0.15"
+  }
+}

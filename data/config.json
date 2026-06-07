@@ -1,0 +1,21 @@
+{
+  "brandName": "ALPHA",
+  "brandAccent": "ACADEMY",
+  "heroTitle": "Ignite Your Learning. Shape Your Destiny.",
+  "heroSubtitle": "Testing subtitle.",
+  "statStudents": "2500",
+  "statRate": "99",
+  "statFaculty": "20",
+  "themePalette": "violet",
+  "heroBgPath": "/uploads/imageFile-1780809397433-874998710.png",
+  "logoPath": "/assets/logo.png",
+  "contactAddress": "Alpha Heights, Sector 12, Academic Ring Road, New Delhi, Pin 110001",
+  "contactPhone": "+91 98765 43210, +91 11 2345 6789",
+  "contactEmail": "admissions@alphaacademy.edu, info@alphaacademy.edu",
+  "contactLat": "28.6139",
+  "contactLng": "77.2090",
+  "featuresTitle": "Designed for Ultimate Academic Success",
+  "featuresSubtitle": "We don't just teach syllabus content; we cultivate core conceptual comprehension and long-term problem-solving stamina.",
+  "testimonialsTitle": "Hear From Our Academic Achievers",
+  "testimonialsSubtitle": "Real results from dedication and systematic coaching. Explore reviews from our parents and pupils."
+}

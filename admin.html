@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Academy | Admin Panel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Main Style Inherit -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Admin Specific Custom CSS -->
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* --- Auth Gate Overlay --- */
+        #auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity var(--transition-normal);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .auth-logo {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .auth-input-group {
+            margin: 1.5rem 0;
+        }
+
+        .auth-input-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-primary);
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+            transition: all var(--transition-normal);
+        }
+
+        .auth-input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .auth-error {
+            color: var(--danger);
+            font-size: 0.8rem;
+            display: none;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Admin Dashboard Layout --- */
+        #admin-dashboard {
+            display: none;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            animation: fadeReveal 0.5s ease-in-out;
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .admin-title-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-title-area i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .admin-meta-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* --- Overview Grid --- */
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .blue-stat-icon { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+        .cyan-stat-icon { background: rgba(6, 182, 212, 0.1); color: var(--accent); }
+        .green-stat-icon { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+
+        .stat-details h4 {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-details span {
+            font-size: 1.85rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+        }
+
+        /* --- Sections Flexbox --- */
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .panel-card {
+            padding: 2rem;
+            min-height: 500px;
+        }
+
+        .panel-search {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+
+        .panel-search input {
+            width: 100%;
+            padding: 0.65rem 1rem 0.65rem 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.01);
+            color: var(--text-primary);
+            outline: none;
+            font-size: 0.875rem;
+        }
+
+        .panel-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* --- Data Tables --- */
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 400px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            color: var(--text-primary);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .course-tag {
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            background: var(--primary-glow);
+            border: 1px solid var(--border-color);
+        }
+
+        .date-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Clickable Message Detail --- */
+        .message-cell {
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .subscriber-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .sub-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.01);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sub-item span {
+            font-size: 0.875rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Modal Pop --- */
+        #detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-card {
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .modal-body strong {
+            color: var(--accent);
+        }
+
+        /* --- Theme Override --- */
+        [data-theme="light"] table th {
+            background: rgba(0, 0, 0, 0.03);
+        }
+        [data-theme="light"] .sub-item {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+            .admin-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Auth Passcode Screen -->
+    <div id="auth-overlay">
+        <div class="auth-card glass-card">
+            <i class="bx bxs-lock-open auth-logo"></i>
+            <h3>Admin Panel Access</h3>
+            <p class="section-subtitle">Enter key to view academic inquiries.</p>
+            
+            <div class="auth-input-group">
+                <input type="password" id="passcode-input" placeholder="Passcode (alphaAdmin123)">
+                <span class="auth-error" id="auth-error-msg">Incorrect Passcode. Try again.</span>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="auth-submit-btn">Unlock Dashboard</button>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Main Panel -->
+    <div id="admin-dashboard">
+        
+        <header class="admin-header">
+            <div class="admin-title-area">
+                <i class="bx bxs-dashboard"></i>
+                <div>
+                    <h2>ALPHA ACADEMY</h2>
+                    <p class="section-subtitle" style="text-align: left; margin: 0;">Central Inquiries Ledger</p>
+                </div>
+            </div>
+            
+            <div class="admin-meta-info">
+                <!-- Theme toggler -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" style="width: 38px; height: 38px;">
+                    <i class="bx bx-sun sun-icon"></i>
+                    <i class="bx bx-moon moon-icon"></i>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="logout-btn"><i class="bx bx-log-out"></i> Logout</button>
+            </div>
+        </header>
+
+        <!-- Stats Overview Cards -->
+        <section class="admin-stats-grid" style="padding: 0;">
+            <div class="stat-box glass-card">
+                <div class="stat-icon-wrapper blue-stat-icon">
+                    <i class="bx bx-message-square-detail"></i>
+                </div>
+                <div class="stat-details">
+                    <h4>Total Inquiries</h4>
+                    <span id="stat-inquiries-count">0</span>
+                </div>
+            </div>
+
+            <div class="stat-box glass-card">
+                <div class="stat-icon-wrapper cyan-stat-icon">
+                    <i class="bx bx-mail-send"></i>
+                </div>
+                <div class="stat-details">
+                    <h4>Newsletter Subs</h4>
+                    <span id="stat-subs-count">0</span>
+                </div>
+            </div>
+
+            <div class="stat-box glass-card">
+                <div class="stat-icon-wrapper green-stat-icon">
+                    <i class="bx bx-line-chart-down"></i>
+                </div>
+                <div class="stat-details">
+                    <h4>Lead Conversion</h4>
+                    <span id="stat-conversion">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CMS Branding & Course Catalog Management Section -->
+        <div class="dashboard-content" style="margin-bottom: 2rem; grid-template-columns: 1fr 1fr;">
+            <!-- Left Panel: CMS Website Config -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3><i class="bx bx-cog"></i> Website CMS Customizer</h3>
+                </div>
+                <form id="cms-config-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- Brand Section -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-brand-name" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Brand Name *</label>
+                            <input type="text" id="cms-brand-name" placeholder="ALPHA" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-brand-accent" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Brand Accent *</label>
+                            <input type="text" id="cms-brand-accent" placeholder="ACADEMY" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                    </div>
+
+                    <!-- Theme Preset -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="cms-theme-palette" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Theme Color Preset *</label>
+                        <select id="cms-theme-palette" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                            <option value="indigo">Classic Blue & Cyan (Indigo)</option>
+                            <option value="violet">Modern Pink & Violet (Violet)</option>
+                            <option value="teal">Eco Emerald & Teal (Teal)</option>
+                        </select>
+                    </div>
+
+                    <!-- Hero Section -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="cms-hero-title" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Hero Heading Title *</label>
+                        <input type="text" id="cms-hero-title" placeholder="Ignite Your Learning. Shape Your Destiny." required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="cms-hero-subtitle" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Hero Subtitle Copy *</label>
+                        <textarea id="cms-hero-subtitle" rows="3" placeholder="Enter hero subtext..." required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none;"></textarea>
+                    </div>
+
+                    <!-- Stats Counter Section -->
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-stat-students" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Students</label>
+                            <input type="number" id="cms-stat-students" placeholder="5000" required style="width: 100%; padding: 0.65rem 0.5rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-stat-rate" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Success Rate %</label>
+                            <input type="number" id="cms-stat-rate" placeholder="98" required style="width: 100%; padding: 0.65rem 0.5rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-stat-faculty" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Mentors</label>
+                            <input type="number" id="cms-stat-faculty" placeholder="15" required style="width: 100%; padding: 0.65rem 0.5rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                    </div>
+
+                    <!-- Features & Testimonials Headings Config -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-features-title" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Features Title *</label>
+                            <input type="text" id="cms-features-title" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-testimonials-title" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Testimonials Title *</label>
+                            <input type="text" id="cms-testimonials-title" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-features-subtitle" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Features Subtitle *</label>
+                            <textarea id="cms-features-subtitle" rows="2" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none;"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-testimonials-subtitle" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Testimonials Subtitle *</label>
+                            <textarea id="cms-testimonials-subtitle" rows="2" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none;"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Contact Details Config -->
+                    <div class="form-group" style="margin-bottom: 0; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                        <label for="cms-contact-address" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Academy Address *</label>
+                        <input type="text" id="cms-contact-address" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-contact-phone" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Phone Numbers (Comma separated) *</label>
+                            <input type="text" id="cms-contact-phone" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-contact-email" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Emails (Comma separated) *</label>
+                            <input type="text" id="cms-contact-email" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-contact-lat" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Map Latitude *</label>
+                            <input type="text" id="cms-contact-lat" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-contact-lng" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Map Longitude *</label>
+                            <input type="text" id="cms-contact-lng" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                        </div>
+                    </div>
+
+                    <!-- Logo and Hero Image Files -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-logo-file" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Logo Uploader</label>
+                            <input type="file" id="cms-logo-file" accept="image/*" style="font-size: 0.75rem; border: none; padding: 0.4rem 0;">
+                            <span id="cms-logo-path-preview" style="font-size: 0.65rem; color: var(--text-muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="cms-hero-bg-file" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Hero BG Graphic</label>
+                            <input type="file" id="cms-hero-bg-file" accept="image/*" style="font-size: 0.75rem; border: none; padding: 0.4rem 0;">
+                            <span id="cms-hero-bg-path-preview" style="font-size: 0.65rem; color: var(--text-muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="cms-save-btn" style="margin-top: 0.5rem;"><i class="bx bx-save"></i> Save CMS Customizations</button>
+                </form>
+            </div>
+
+            <!-- Right Panel: Course Catalog Manager -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3><i class="bx bx-book-open"></i> Courses Catalog Manager</h3>
+                </div>
+                
+                <!-- Add Course Form -->
+                <form id="course-add-form" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+                    <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 0.5rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="course-title" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Course Title *</label>
+                            <input type="text" id="course-title" placeholder="Advanced Physics Masterclass" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="course-category" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Category *</label>
+                            <select id="course-category" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                                <option value="science">Secondary Science</option>
+                                <option value="foundation">Foundation (8-10)</option>
+                                <option value="competitive">Competitive Prep</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="course-duration" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Duration *</label>
+                            <input type="text" id="course-duration" placeholder="1 Year" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="course-limit" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Class Limit *</label>
+                            <input type="text" id="course-limit" placeholder="Class 11-12" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="course-price" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Price ($/mo) *</label>
+                            <input type="number" id="course-price" placeholder="120" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="course-desc" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Short Description *</label>
+                        <textarea id="course-desc" rows="2" placeholder="Course details..." required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none; font-size: 0.85rem;"></textarea>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="course-img-file" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Cover Image File</label>
+                            <input type="file" id="course-img-file" accept="image/*" style="font-size: 0.75rem; border: none; padding: 0.4rem 0;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="course-img-url" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Or Image URL</label>
+                            <input type="text" id="course-img-url" placeholder="https://images.unsplash.com/..." style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="course-submit-btn" style="margin-top: 0.5rem;"><i class="bx bx-plus"></i> Add Program Course</button>
+                </form>
+
+                <div class="table-wrapper" style="max-height: 250px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Program Title</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="course-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid -->
+        <div class="dashboard-content">
+            <!-- Left Side: Inquiries -->
+            <div class="panel-card glass-card">
+                <div class="panel-header">
+                    <h3>Academic Inquiries</h3>
+                    <button class="btn btn-outline btn-sm" id="clear-inquiries-btn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.2);"><i class="bx bx-trash"></i> Clear All</button>
+                </div>
+
+                <div class="panel-search">
+                    <i class="bx bx-search"></i>
+                    <input type="text" id="inquiry-search" placeholder="Search by name, email, course or phone...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="inquiries-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Contact details</th>
+                                <th>Course Interested</th>
+                                <th>Date</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inquiries-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                    <div class="empty-state" id="inquiries-empty" style="display: none;">
+                        <i class="bx bx-folder-open"></i>
+                        <p>No student inquiries registered yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Subscribers -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>Newsletter List</h3>
+                    <button class="btn btn-outline btn-sm" id="clear-subs-btn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.2);"><i class="bx bx-trash"></i> Clear All</button>
+                </div>
+
+                <div class="panel-search">
+                    <i class="bx bx-search"></i>
+                    <input type="text" id="subs-search" placeholder="Search email...">
+                </div>
+
+                <div class="subscriber-list" id="subscriber-list-container">
+                    <!-- Injected dynamically -->
+                </div>
+                
+                <div class="empty-state" id="subs-empty" style="display: none;">
+                    <i class="bx bx-envelope"></i>
+                    <p>No newsletter emails subscribed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid 2: Announcements & Study Materials -->
+        <div class="dashboard-content" style="margin-top: 2rem; margin-bottom: 3rem;">
+            <!-- Announcements Panel -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>Announcements Ticker</h3>
+                </div>
+                
+                <form id="announcement-form" style="margin-bottom: 2rem;">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="ann-title" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Title *</label>
+                        <div class="input-wrapper">
+                            <i class="bx bx-heading input-icon"></i>
+                            <input type="text" id="ann-title" placeholder="e.g. JEE Admissions open" required style="padding-left: 2.5rem;">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="ann-content" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Content details *</label>
+                        <textarea id="ann-content" rows="2" placeholder="Announcement description..." required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="ann-submit-btn"><i class="bx bx-plus"></i> Publish Announcement</button>
+                </form>
+
+                <div class="table-wrapper" style="max-height: 250px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Details</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ann-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Study Material Panel -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>Study Materials</h3>
+                </div>
+
+                <form id="material-upload-form" style="margin-bottom: 2rem;" enctype="multipart/form-data">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="mat-title" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Material Name *</label>
+                        <div class="input-wrapper">
+                            <i class="bx bx-file input-icon"></i>
+                            <input type="text" id="mat-title" placeholder="e.g. Mechanics formulas PDF" required style="padding-left: 2.5rem;">
+                        </div>
+                    </div>
+
+                    <div class="form-group-row" style="margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="mat-subject" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Subject *</label>
+                            <div class="input-wrapper">
+                                <i class="bx bx-book input-icon"></i>
+                                <select id="mat-subject" required style="padding-left: 2.5rem;">
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Biology">Biology</option>
+                                    <option value="English">English</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; justify-content: flex-end;">
+                            <label for="mat-file" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">File Uploader *</label>
+                            <input type="file" id="mat-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt" required style="font-size: 0.8rem; border: none; padding: 0.4rem 0;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="mat-submit-btn"><i class="bx bx-upload"></i> Upload Notes File</button>
+                </form>
+
+                <div class="table-wrapper" style="max-height: 250px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Subject</th>
+                                <th>Size</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mat-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid 3: What's New Feed Manager -->
+        <div class="dashboard-content" style="margin-top: 2rem; margin-bottom: 3rem;">
+            <!-- Left: Add What's New Post -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>Publish 'What's New' Daily Feed Post</h3>
+                </div>
+
+                <form id="whats-new-form" style="margin-bottom: 2rem;">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="new-title" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Title *</label>
+                        <div class="input-wrapper">
+                            <i class="bx bx-news input-icon"></i>
+                            <input type="text" id="new-title" placeholder="e.g. JEE Toppers Felicitated" required style="padding-left: 2.5rem;">
+                        </div>
+                    </div>
+
+                    <div class="form-group-row" style="margin-bottom: 1rem; grid-template-columns: 1fr;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="new-category" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Category *</label>
+                            <div class="input-wrapper">
+                                <i class="bx bx-tag input-icon"></i>
+                                <select id="new-category" required style="padding-left: 2.5rem;">
+                                    <option value="" disabled selected>Select Category...</option>
+                                    <option value="Notice">Notice</option>
+                                    <option value="Event">Event</option>
+                                    <option value="Achievement">Achievement</option>
+                                    <option value="Schedule">Class Schedule</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                        <label for="new-content" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Post details *</label>
+                        <textarea id="new-content" rows="3" placeholder="Enter details..." required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="new-submit-btn"><i class="bx bx-plus-circle"></i> Publish Daily Update</button>
+                </form>
+            </div>
+
+            <!-- Right: What's New Active Posts list -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>Active 'What's New' Posts</h3>
+                </div>
+
+                <div class="table-wrapper" style="max-height: 350px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Post Title</th>
+                                <th>Category</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="new-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid 4: FAQs & Features Manager -->
+        <div class="dashboard-content" style="margin-top: 2rem; margin-bottom: 2rem;">
+            <!-- FAQ Panel -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>FAQ Accordion Manager</h3>
+                </div>
+                <form id="faq-add-form" style="margin-bottom: 2rem;">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="faq-question" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Question *</label>
+                        <input type="text" id="faq-question" placeholder="e.g. Does the Academy provide online classes?" required style="width: 100%; padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="faq-answer" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Answer details *</label>
+                        <textarea id="faq-answer" rows="3" placeholder="FAQ Answer text..." required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="faq-submit-btn"><i class="bx bx-plus"></i> Publish FAQ Item</button>
+                </form>
+
+                <div class="table-wrapper" style="max-height: 250px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Answer Preview</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faq-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Features Panel -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>Features Section Manager</h3>
+                </div>
+                <form id="feature-add-form" style="margin-bottom: 2rem;">
+                    <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="feature-title" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Feature Title *</label>
+                            <input type="text" id="feature-title" placeholder="Distinguished Faculty" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="feature-icon" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Boxicon Name *</label>
+                            <input type="text" id="feature-icon" placeholder="bx-group" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="feature-glow" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Glow Color Preset *</label>
+                            <select id="feature-glow" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                                <option value="cyan-glow">Cyan Glow</option>
+                                <option value="blue-glow">Blue Glow</option>
+                                <option value="green-glow">Green Glow</option>
+                                <option value="purple-glow">Purple Glow</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="feature-desc" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Short Description *</label>
+                        <textarea id="feature-desc" rows="2" placeholder="Feature details copy..." required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none; font-size: 0.85rem;"></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="feature-bullets" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Bullets (Comma separated lists)</label>
+                        <input type="text" id="feature-bullets" placeholder="Small batches, Focus modules" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="feature-submit-btn"><i class="bx bx-plus"></i> Add Feature Card</button>
+                </form>
+
+                <div class="table-wrapper" style="max-height: 250px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Icon</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feature-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid 5: Testimonials Manager -->
+        <div class="dashboard-content" style="margin-top: 2rem; margin-bottom: 3rem; grid-template-columns: 1fr 1fr;">
+            <div class="panel-card glass-card" style="min-height: auto; grid-column: span 2;">
+                <div class="panel-header">
+                    <h3>Testimonials Feedback Manager</h3>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem;">
+                    <!-- Add Testimonial Form -->
+                    <form id="testimonial-add-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="testimonial-name" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Student Name *</label>
+                                <input type="text" id="testimonial-name" placeholder="Priya Sharma" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="testimonial-role" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Achievement / Role *</label>
+                                <input type="text" id="testimonial-role" placeholder="IIT Delhi, CSE (AIR 342)" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                            <div class="form-group" style="margin-bottom: 0; grid-column: span 3;">
+                                <label for="testimonial-rating" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Rating Stars *</label>
+                                <select id="testimonial-rating" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                                    <option value="5" selected>5 Stars</option>
+                                    <option value="4">4 Stars</option>
+                                    <option value="3">3 Stars</option>
+                                    <option value="2">2 Stars</option>
+                                    <option value="1">1 Star</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="testimonial-review" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Feedback Text Review *</label>
+                            <textarea id="testimonial-review" rows="3" placeholder="Review content..." required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: none; font-size: 0.85rem;"></textarea>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="testimonial-avatar-file" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Avatar Photo File</label>
+                                <input type="file" id="testimonial-avatar-file" accept="image/*" style="font-size: 0.75rem; border: none; padding: 0.4rem 0;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="testimonial-avatar-url" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Or Avatar URL</label>
+                                <input type="text" id="testimonial-avatar-url" placeholder="https://images.unsplash.com/..." style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-sm btn-block" id="testimonial-submit-btn" style="margin-top: 0.5rem;"><i class="bx bx-plus"></i> Add Testimonial</button>
+                    </form>
+
+                    <!-- Testimonial List Table -->
+                    <div class="table-wrapper" style="max-height: 350px; width: 100%;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Achiever Name</th>
+                                    <th>Achievement</th>
+                                    <th>Rating</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="testimonial-tbody">
+                                <!-- Injected dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Dashboard Content Grid 6: Q&A & MCQ Assignments Manager -->
+        <div class="dashboard-content" style="margin-top: 2rem; margin-bottom: 2rem;">
+            <!-- Left: Create Question Form -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3><i class="bx bx-question-mark"></i> Create Q&A / MCQ Question</h3>
+                </div>
+                <form id="question-add-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 0.5rem;">
+                        <div class="form-group" style="margin-bottom: 0;" id="q-title-container">
+                            <label for="q-title" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Question statement *</label>
+                            <input type="text" id="q-title" placeholder="e.g. What is the derivative of sin(x)?" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="q-subject" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Subject *</label>
+                            <select id="q-subject" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                                <option value="Physics">Physics</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="English">English</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Assertion-Reason Specific Fields -->
+                    <div id="ar-fields-container" style="display: none; flex-direction: column; gap: 0.75rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="q-assertion" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--accent);">Assertion (कथन) *</label>
+                            <textarea id="q-assertion" placeholder="Enter Assertion statement..." style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: vertical; font-size: 0.85rem; min-height: 60px;"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="q-reason" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #a855f7;">Reason (कारण) *</label>
+                            <textarea id="q-reason" placeholder="Enter Reason statement..." style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-family: var(--font-body); resize: vertical; font-size: 0.85rem; min-height: 60px;"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="q-type" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Question Type *</label>
+                        <select id="q-type" required style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            <option value="mcq" selected>MCQ (Multiple Choice)</option>
+                            <option value="assertion-reason">Assertion-Reason (कथन और कारण)</option>
+                            <option value="subjective">Subjective Assignment (Text / File Upload)</option>
+                        </select>
+                    </div>
+
+
+                    <!-- MCQ Specific Fields -->
+                    <div id="mcq-fields-container" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="q-opt-0" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Option A *</label>
+                                <input type="text" id="q-opt-0" placeholder="Option A" class="mcq-input-field" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="q-opt-1" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Option B *</label>
+                                <input type="text" id="q-opt-1" placeholder="Option B" class="mcq-input-field" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="q-opt-2" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Option C *</label>
+                                <input type="text" id="q-opt-2" placeholder="Option C" class="mcq-input-field" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="q-opt-3" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Option D *</label>
+                                <input type="text" id="q-opt-3" placeholder="Option D" class="mcq-input-field" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="q-correct" style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Correct Choice *</label>
+                            <select id="q-correct" class="mcq-input-field" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); outline: none; font-size: 0.85rem;">
+                                <option value="0">Option A</option>
+                                <option value="1">Option B</option>
+                                <option value="2">Option C</option>
+                                <option value="3">Option D</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm btn-block" id="question-submit-btn" style="margin-top: 0.5rem;"><i class="bx bx-plus"></i> Publish Question</button>
+                </form>
+            </div>
+
+            <!-- Right: Active Questions Table -->
+            <div class="panel-card glass-card" style="min-height: auto;">
+                <div class="panel-header">
+                    <h3>Active Questions</h3>
+                </div>
+
+                <div class="table-wrapper" style="max-height: 350px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Type</th>
+                                <th>Subject</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="question-tbody">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid 7: Student Submissions Ledger -->
+        <div class="panel-card glass-card" style="margin-top: 2rem; margin-bottom: 3rem;">
+            <div class="panel-header">
+                <h3>Q&A Student Submissions Ledger</h3>
+                <button class="btn btn-outline btn-sm" id="clear-answers-btn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.2);"><i class="bx bx-trash"></i> Clear All Submissions</button>
+            </div>
+
+            <div class="panel-search">
+                <i class="bx bx-search"></i>
+                <input type="text" id="answer-search" placeholder="Search answers by student name, email, or question...">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Question</th>
+                            <th>Type</th>
+                            <th>Submission Detail</th>
+                            <th>Score / Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="answers-tbody">
+                        <!-- Injected dynamically -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="answers-empty" style="display: none;">
+                    <i class="bx bx-file"></i>
+                    <p>No student answers or assignment files submitted yet.</p>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+
+    <!-- Message Detail Popup Modal -->
+    <div id="detail-modal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3>Inquiry Full Details</h3>
+                <button class="theme-toggle" id="close-modal-btn" style="width: 32px; height: 32px; border-radius: 6px;"><i class="bx bx-x"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin JS Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Theme Setup ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            htmlElement.setAttribute('data-theme', savedTheme);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                htmlElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+
+            // --- Theme Palette Manager ---
+            const applyThemePalette = (palette) => {
+                const root = document.documentElement;
+                if (palette === 'violet') {
+                    root.style.setProperty('--primary', '#8b5cf6');
+                    root.style.setProperty('--primary-hover', '#a78bfa');
+                    root.style.setProperty('--primary-glow', 'rgba(139, 92, 246, 0.35)');
+                    root.style.setProperty('--accent', '#ec4899');
+                    root.style.setProperty('--accent-hover', '#f472b6');
+                    root.style.setProperty('--accent-glow', 'rgba(236, 72, 153, 0.35)');
+                } else if (palette === 'teal') {
+                    root.style.setProperty('--primary', '#0d9488');
+                    root.style.setProperty('--primary-hover', '#14b8a6');
+                    root.style.setProperty('--primary-glow', 'rgba(13, 148, 136, 0.35)');
+                    root.style.setProperty('--accent', '#10b981');
+                    root.style.setProperty('--accent-hover', '#34d399');
+                    root.style.setProperty('--accent-glow', 'rgba(16, 185, 129, 0.35)');
+                } else {
+                    // default indigo blue
+                    root.style.setProperty('--primary', '#2563eb');
+                    root.style.setProperty('--primary-hover', '#3b82f6');
+                    root.style.setProperty('--primary-glow', 'rgba(37, 99, 235, 0.35)');
+                    root.style.setProperty('--accent', '#06b6d4');
+                    root.style.setProperty('--accent-hover', '#22d3ee');
+                    root.style.setProperty('--accent-glow', 'rgba(6, 182, 212, 0.35)');
+                }
+            };
+
+            // Load theme on startup
+            fetch('/api/config')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success && data.data) {
+                        applyThemePalette(data.data.themePalette);
+                    }
+                })
+                .catch(err => console.error("Error loading theme config on startup:", err));
+
+            window.applyThemePalette = applyThemePalette; // export to DOM scope if needed
+
+            // --- Authentication Gate Logic ---
+            const authOverlay = document.getElementById('auth-overlay');
+            const dashboard = document.getElementById('admin-dashboard');
+            const passcodeField = document.getElementById('passcode-input');
+            const submitAuthBtn = document.getElementById('auth-submit-btn');
+            const authError = document.getElementById('auth-error-msg');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            let adminSecret = '';
+
+            const verifyPasscode = () => {
+                const passcode = passcodeField.value.trim();
+                
+                // Call API with passcode to check
+                fetch(`/api/admin/data`, {
+                    headers: { 'x-admin-passcode': passcode }
+                })
+                    .then(res => {
+                        if (res.ok) {
+                            return res.json();
+                        }
+                        throw new Error('Unauthorized');
+                    })
+                    .then(data => {
+                        adminSecret = passcode;
+                        localStorage.setItem('adminKey', passcode);
+                        
+                        // Hide login card, show dashboard
+                        authOverlay.style.opacity = '0';
+                        setTimeout(() => {
+                            authOverlay.style.display = 'none';
+                            dashboard.style.display = 'block';
+                        }, 300);
+
+                        renderData(data.inquiries, data.subscribers, data.updates, data.materials, data.whatsNew, data.courses, data.config, data.faqs, data.testimonials, data.features, data.questions, data.answers);
+                    })
+                    .catch(err => {
+                        authError.style.display = 'block';
+                        passcodeField.value = '';
+                    });
+            };
+
+            submitAuthBtn.addEventListener('click', verifyPasscode);
+            passcodeField.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') verifyPasscode();
+            });
+
+            // Auto Unlock if passcode already in localStorage
+            const savedKey = localStorage.getItem('adminKey');
+            if (savedKey) {
+                passcodeField.value = savedKey;
+                verifyPasscode();
+            }
+
+            logoutBtn.addEventListener('click', () => {
+                localStorage.removeItem('adminKey');
+                location.reload();
+            });
+            // --- Data Rendering & Filters ---
+            let allInquiries = [];
+            let allSubscribers = [];
+            let allUpdates = [];
+            let allMaterials = [];
+            let allWhatsNew = [];
+            let allCourses = [];
+            let allFaqs = [];
+            let allTestimonials = [];
+            let allFeatures = [];
+            let allQuestions = [];
+            let allAnswers = [];
+            let activeConfig = {};
+
+            const renderData = (inquiries, subscribers, updates, materials, whatsNew, courses, config, faqs, testimonials, features, questions, answers) => {
+                allInquiries = inquiries || [];
+                allSubscribers = subscribers || [];
+                allUpdates = updates || [];
+                allMaterials = materials || [];
+                allWhatsNew = whatsNew || [];
+                allCourses = courses || [];
+                allFaqs = faqs || [];
+                allTestimonials = testimonials || [];
+                allFeatures = features || [];
+                allQuestions = questions || [];
+                allAnswers = answers || [];
+                activeConfig = config || {};
+
+                // Update Overview Numbers
+                document.getElementById('stat-inquiries-count').textContent = allInquiries.length;
+                document.getElementById('stat-subs-count').textContent = allSubscribers.length;
+                
+                const conversion = allInquiries.length > 0 
+                    ? Math.round((allInquiries.length / (allInquiries.length + allSubscribers.length)) * 100) 
+                    : 0;
+                document.getElementById('stat-conversion').textContent = `${conversion}%`;
+
+                filterAndRenderInquiries();
+                filterAndRenderSubscribers();
+                renderAnnouncements();
+                renderMaterials();
+                renderWhatsNew();
+                renderCMSConfig(activeConfig);
+                renderCourses(allCourses);
+                renderFaqs();
+                renderFeatures();
+                renderTestimonials();
+                renderQuestions();
+                filterAndRenderAnswers();
+                applyThemePalette(activeConfig.themePalette);
+            };
+
+            // Fetch current DB values
+            const refreshData = () => {
+                if (!adminSecret) return;
+                fetch(`/api/admin/data`, {
+                    headers: { 'x-admin-passcode': adminSecret }
+                })
+                    .then(res => res.json())
+                    .then(data => renderData(data.inquiries, data.subscribers, data.updates, data.materials, data.whatsNew, data.courses, data.config, data.faqs, data.testimonials, data.features, data.questions, data.answers))
+                    .catch(err => console.error("Error refreshing data:", err));
+            };
+
+            // Inquiries List Render
+            const inquiriesTableBody = document.getElementById('inquiries-tbody');
+            const inquiriesEmptyState = document.getElementById('inquiries-empty');
+            const inquirySearch = document.getElementById('inquiry-search');
+
+            const filterAndRenderInquiries = () => {
+                const query = inquirySearch.value.trim().toLowerCase();
+                const filtered = allInquiries.filter(item => {
+                    return item.name.toLowerCase().includes(query) ||
+                           item.email.toLowerCase().includes(query) ||
+                           item.phone.includes(query) ||
+                           item.course.toLowerCase().includes(query) ||
+                           item.message.toLowerCase().includes(query);
+                });
+
+                inquiriesTableBody.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    inquiriesEmptyState.style.display = 'block';
+                    return;
+                }
+                
+                inquiriesEmptyState.style.display = 'none';
+
+                filtered.forEach(inq => {
+                    const row = document.createElement('tr');
+                    
+                    // Format program text
+                    let formattedCourse = inq.course;
+                    if (inq.course === 'boards-high') formattedCourse = 'Class 11-12 Boards';
+                    if (inq.course === 'boards-junior') formattedCourse = 'Class 8-10 Foundation';
+                    if (inq.course === 'jee') formattedCourse = 'JEE Prep';
+                    if (inq.course === 'neet') formattedCourse = 'NEET Prep';
+                    if (inq.course === 'olympiad') formattedCourse = 'Olympiad English';
+
+                    const date = new Date(inq.timestamp).toLocaleDateString('en-US', {
+                        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                    });
+
+                    row.innerHTML = `
+                        <td><strong>${escapeHTML(inq.name)}</strong></td>
+                        <td>
+                            <div><i class="bx bx-phone"></i> ${escapeHTML(inq.phone)}</div>
+                            <div class="date-text"><i class="bx bx-envelope"></i> ${escapeHTML(inq.email)}</div>
+                        </td>
+                        <td><span class="course-tag">${formattedCourse}</span></td>
+                        <td class="date-text">${date}</td>
+                        <td class="message-cell" data-id="${inq.id}">Click to read</td>
+                    `;
+
+                    inquiriesTableBody.appendChild(row);
+                });
+
+                // Attach modal click handlers
+                document.querySelectorAll('.message-cell').forEach(cell => {
+                    cell.addEventListener('click', (e) => {
+                        const inqId = e.target.getAttribute('data-id');
+                        const inquiry = allInquiries.find(i => i.id === inqId);
+                        if (inquiry) showInquiryModal(inquiry);
+                    });
+                });
+            };
+
+            inquirySearch.addEventListener('input', filterAndRenderInquiries);
+
+            // Subscribers List Render
+            const subListContainer = document.getElementById('subscriber-list-container');
+            const subsEmptyState = document.getElementById('subs-empty');
+            const subsSearch = document.getElementById('subs-search');
+
+            const filterAndRenderSubscribers = () => {
+                const query = subsSearch.value.trim().toLowerCase();
+                const filtered = allSubscribers.filter(item => item.email.toLowerCase().includes(query));
+
+                subListContainer.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    subsEmptyState.style.display = 'block';
+                    return;
+                }
+
+                subsEmptyState.style.display = 'none';
+
+                filtered.forEach(sub => {
+                    const date = new Date(sub.timestamp).toLocaleDateString('en-US', {
+                        month: 'short', day: 'numeric'
+                    });
+
+                    const div = document.createElement('div');
+                    div.className = 'sub-item';
+                    div.innerHTML = `
+                        <span><i class="bx bx-user-check"></i> ${escapeHTML(sub.email)}</span>
+                        <span class="date-text">${date}</span>
+                    `;
+                    subListContainer.appendChild(div);
+                });
+            };
+
+            subsSearch.addEventListener('input', filterAndRenderSubscribers);
+
+            // --- Announcements Form & Table ---
+            const annForm = document.getElementById('announcement-form');
+            const annTbody = document.getElementById('ann-tbody');
+
+            const renderAnnouncements = () => {
+                annTbody.innerHTML = '';
+                if (allUpdates.length === 0) {
+                    annTbody.innerHTML = '<tr><td colspan="3" class="date-text" style="text-align:center;">No published alerts.</td></tr>';
+                    return;
+                }
+                allUpdates.forEach(upd => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${escapeHTML(upd.title)}</strong></td>
+                        <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHTML(upd.content)}</td>
+                        <td><button class="btn btn-outline btn-sm delete-upd-btn" data-id="${upd.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    annTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-upd-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Delete this announcement?")) {
+                            fetch('/api/admin/delete-update', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) refreshData();
+                            })
+                            .catch(err => console.error("Error deleting announcement:", err));
+                        }
+                    });
+                });
+            };
+
+            annForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('ann-title').value.trim();
+                const content = document.getElementById('ann-content').value.trim();
+                const submitBtn = document.getElementById('ann-submit-btn');
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Publishing...';
+
+                fetch('/api/admin/add-update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                    body: JSON.stringify({ title, content })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        annForm.reset();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error publishing:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-plus"></i> Publish Announcement';
+                });
+            });
+
+            // --- Study Materials Form & Table ---
+            const matForm = document.getElementById('material-upload-form');
+            const matTbody = document.getElementById('mat-tbody');
+
+            const renderMaterials = () => {
+                matTbody.innerHTML = '';
+                if (allMaterials.length === 0) {
+                    matTbody.innerHTML = '<tr><td colspan="4" class="date-text" style="text-align:center;">No files uploaded.</td></tr>';
+                    return;
+                }
+                allMaterials.forEach(mat => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><a href="${mat.filePath}" target="_blank" style="color:var(--accent); font-weight:600;"><i class="bx bxs-file-pdf"></i> ${escapeHTML(mat.title)}</a></td>
+                        <td><span class="course-tag">${mat.subject}</span></td>
+                        <td class="date-text">${mat.fileSize}</td>
+                        <td><button class="btn btn-outline btn-sm delete-mat-btn" data-id="${mat.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    matTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-mat-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Permanently delete this file?")) {
+                            fetch('/api/admin/delete-material', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) refreshData();
+                            })
+                            .catch(err => console.error("Error deleting file:", err));
+                        }
+                    });
+                });
+            };
+
+            matForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('mat-title').value.trim();
+                const subject = document.getElementById('mat-subject').value;
+                const fileInput = document.getElementById('mat-file');
+                const submitBtn = document.getElementById('mat-submit-btn');
+
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    alert("Please select a file to upload.");
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Uploading...';
+
+                // Setup multipart/form-data payload
+                const formData = new FormData();
+                formData.append('title', title);
+                formData.append('subject', subject);
+                formData.append('materialFile', fileInput.files[0]);
+
+                fetch('/api/admin/upload-material', {
+                    method: 'POST',
+                    headers: { 'x-admin-passcode': adminSecret },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        matForm.reset();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error uploading file:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-upload"></i> Upload Notes File';
+                });
+            });
+
+            // --- What's New Form & Table ---
+            const newsForm = document.getElementById('whats-new-form');
+            const newsTbody = document.getElementById('new-tbody');
+
+            const renderWhatsNew = () => {
+                newsTbody.innerHTML = '';
+                if (allWhatsNew.length === 0) {
+                    newsTbody.innerHTML = '<tr><td colspan="3" class="date-text" style="text-align:center;">No news items published.</td></tr>';
+                    return;
+                }
+                allWhatsNew.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${escapeHTML(item.title)}</strong></td>
+                        <td><span class="course-tag" style="background:var(--accent-glow); border-color:var(--accent);">${item.category}</span></td>
+                        <td><button class="btn btn-outline btn-sm delete-news-btn" data-id="${item.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    newsTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-news-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Delete this news feed post?")) {
+                            fetch('/api/admin/delete-whats-new', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) refreshData();
+                            })
+                            .catch(err => console.error("Error deleting news feed:", err));
+                        }
+                    });
+                });
+            };
+
+            newsForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('new-title').value.trim();
+                const category = document.getElementById('new-category').value;
+                const content = document.getElementById('new-content').value.trim();
+                const submitBtn = document.getElementById('new-submit-btn');
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Publishing...';
+
+                fetch('/api/admin/add-whats-new', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                    body: JSON.stringify({ title, category, content })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        newsForm.reset();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error publishing news feed:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-plus-circle"></i> Publish Daily Update';
+                });
+            });
+
+            // --- Modal Dialog Actions ---
+            const modal = document.getElementById('detail-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalBody = document.getElementById('modal-body-content');
+
+            const showInquiryModal = (inq) => {
+                const date = new Date(inq.timestamp).toLocaleString();
+                modalBody.innerHTML = `
+                    <p><strong>Student Name:</strong> ${escapeHTML(inq.name)}</p>
+                    <p><strong>Phone Number:</strong> ${escapeHTML(inq.phone)}</p>
+                    <p><strong>Email Address:</strong> ${escapeHTML(inq.email)}</p>
+                    <p><strong>Academic Track:</strong> ${escapeHTML(inq.course)}</p>
+                    <p><strong>Submission Date:</strong> ${date}</p>
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+                    <p><strong>Special Message:</strong></p>
+                    <div class="glass-card" style="padding: 15px; background: rgba(0,0,0,0.15); font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap;">${escapeHTML(inq.message || 'No custom message provided.')}</div>
+                `;
+                modal.style.display = 'flex';
+            };
+
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) modal.style.display = 'none';
+            });
+
+            // --- Database Clear Handlers ---
+            const clearInquiriesBtn = document.getElementById('clear-inquiries-btn');
+            const clearSubsBtn = document.getElementById('clear-subs-btn');
+
+            clearInquiriesBtn.addEventListener('click', () => {
+                if (confirm("Are you sure you want to delete all stored inquiries? This action is irreversible.")) {
+                    fetch('/api/admin/clear-inquiries', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-admin-passcode': adminSecret
+                        }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) refreshData();
+                    })
+                    .catch(err => console.error("Error clearing inquiries:", err));
+                }
+            });
+
+            clearSubsBtn.addEventListener('click', () => {
+                if (confirm("Are you sure you want to empty the newsletter subscriber list?")) {
+                    fetch('/api/admin/clear-subscribers', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-admin-passcode': adminSecret
+                        }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) refreshData();
+                    })
+                    .catch(err => console.error("Error clearing subscribers:", err));
+                }
+            });
+
+            // --- CMS Customizer Handlers ---
+            const renderCMSConfig = (config) => {
+                if (!config) return;
+                document.getElementById('cms-brand-name').value = config.brandName || '';
+                document.getElementById('cms-brand-accent').value = config.brandAccent || '';
+                document.getElementById('cms-theme-palette').value = config.themePalette || 'indigo';
+                document.getElementById('cms-hero-title').value = config.heroTitle || '';
+                document.getElementById('cms-hero-subtitle').value = config.heroSubtitle || '';
+                document.getElementById('cms-stat-students').value = config.statStudents || '';
+                document.getElementById('cms-stat-rate').value = config.statRate || '';
+                document.getElementById('cms-stat-faculty').value = config.statFaculty || '';
+
+                document.getElementById('cms-features-title').value = config.featuresTitle || '';
+                document.getElementById('cms-features-subtitle').value = config.featuresSubtitle || '';
+                document.getElementById('cms-testimonials-title').value = config.testimonialsTitle || '';
+                document.getElementById('cms-testimonials-subtitle').value = config.testimonialsSubtitle || '';
+                document.getElementById('cms-contact-address').value = config.contactAddress || '';
+                document.getElementById('cms-contact-phone').value = config.contactPhone || '';
+                document.getElementById('cms-contact-email').value = config.contactEmail || '';
+                document.getElementById('cms-contact-lat').value = config.contactLat || '28.6139';
+                document.getElementById('cms-contact-lng').value = config.contactLng || '77.2090';
+                
+                const logoPathPreview = document.getElementById('cms-logo-path-preview');
+                const heroBgPathPreview = document.getElementById('cms-hero-bg-path-preview');
+                
+                logoPathPreview.textContent = config.logoPath ? `Active logo: ${config.logoPath}` : 'No logo uploaded';
+                heroBgPathPreview.textContent = config.heroBgPath ? `Active banner: ${config.heroBgPath}` : 'No banner uploaded';
+            };
+
+            const cmsConfigForm = document.getElementById('cms-config-form');
+            cmsConfigForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const saveBtn = document.getElementById('cms-save-btn');
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Saving configs...';
+
+                try {
+                    let logoPath = activeConfig.logoPath;
+                    let heroBgPath = activeConfig.heroBgPath;
+
+                    const logoFileInput = document.getElementById('cms-logo-file');
+                    const heroFileInput = document.getElementById('cms-hero-bg-file');
+
+                    // 1. Upload logo if selected
+                    if (logoFileInput.files && logoFileInput.files.length > 0) {
+                        const formData = new FormData();
+                        formData.append('imageFile', logoFileInput.files[0]);
+                        const res = await fetch('/api/admin/upload-image', {
+                            method: 'POST',
+                            headers: { 'x-admin-passcode': adminSecret },
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            logoPath = data.imagePath;
+                        } else {
+                            throw new Error('Logo upload failed: ' + data.message);
+                        }
+                    }
+
+                    // 2. Upload hero background if selected
+                    if (heroFileInput.files && heroFileInput.files.length > 0) {
+                        const formData = new FormData();
+                        formData.append('imageFile', heroFileInput.files[0]);
+                        const res = await fetch('/api/admin/upload-image', {
+                            method: 'POST',
+                            headers: { 'x-admin-passcode': adminSecret },
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            heroBgPath = data.imagePath;
+                        } else {
+                            throw new Error('Hero banner upload failed: ' + data.message);
+                        }
+                    }
+
+                    // 3. Save full configuration settings
+                    const brandName = document.getElementById('cms-brand-name').value.trim();
+                    const brandAccent = document.getElementById('cms-brand-accent').value.trim();
+                    const themePalette = document.getElementById('cms-theme-palette').value;
+                    const heroTitle = document.getElementById('cms-hero-title').value.trim();
+                    const heroSubtitle = document.getElementById('cms-hero-subtitle').value.trim();
+                    const statStudents = document.getElementById('cms-stat-students').value.toString();
+                    const statRate = document.getElementById('cms-stat-rate').value.toString();
+                    const statFaculty = document.getElementById('cms-stat-faculty').value.toString();
+
+                    const featuresTitle = document.getElementById('cms-features-title').value.trim();
+                    const featuresSubtitle = document.getElementById('cms-features-subtitle').value.trim();
+                    const testimonialsTitle = document.getElementById('cms-testimonials-title').value.trim();
+                    const testimonialsSubtitle = document.getElementById('cms-testimonials-subtitle').value.trim();
+                    const contactAddress = document.getElementById('cms-contact-address').value.trim();
+                    const contactPhone = document.getElementById('cms-contact-phone').value.trim();
+                    const contactEmail = document.getElementById('cms-contact-email').value.trim();
+                    const contactLat = document.getElementById('cms-contact-lat').value.trim();
+                    const contactLng = document.getElementById('cms-contact-lng').value.trim();
+
+                    const configPayload = {
+                        brandName,
+                        brandAccent,
+                        themePalette,
+                        heroTitle,
+                        heroSubtitle,
+                        statStudents,
+                        statRate,
+                        statFaculty,
+                        logoPath,
+                        heroBgPath,
+                        featuresTitle,
+                        featuresSubtitle,
+                        testimonialsTitle,
+                        testimonialsSubtitle,
+                        contactAddress,
+                        contactPhone,
+                        contactEmail,
+                        contactLat,
+                        contactLng
+                    };
+
+                    const configRes = await fetch('/api/admin/config', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-admin-passcode': adminSecret
+                        },
+                        body: JSON.stringify(configPayload)
+                    });
+                    const configData = await configRes.json();
+
+                    if (configData.success) {
+                        alert("CMS configuration saved successfully!");
+                        logoFileInput.value = '';
+                        heroFileInput.value = '';
+                        refreshData();
+                    } else {
+                        alert("Failed to save config: " + configData.message);
+                    }
+
+                } catch (err) {
+                    console.error("Error saving CMS configs:", err);
+                    alert("Error saving CMS configs: " + err.message);
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="bx bx-save"></i> Save CMS Customizations';
+                }
+            });
+
+            // --- Course Catalog Handlers ---
+            const courseTbody = document.getElementById('course-tbody');
+            const renderCourses = (courses) => {
+                courseTbody.innerHTML = '';
+                if (!courses || courses.length === 0) {
+                    courseTbody.innerHTML = '<tr><td colspan="4" class="date-text" style="text-align:center;">No courses in catalog.</td></tr>';
+                    return;
+                }
+                courses.forEach(course => {
+                    const tr = document.createElement('tr');
+                    
+                    let formattedCategory = course.category;
+                    if (course.category === 'science') formattedCategory = 'Secondary Science';
+                    if (course.category === 'foundation') formattedCategory = 'Foundation (8-10)';
+                    if (course.category === 'competitive') formattedCategory = 'Competitive Prep';
+
+                    tr.innerHTML = `
+                        <td><strong>${escapeHTML(course.title)}</strong><div class="date-text">${escapeHTML(course.classLimit)} | ${escapeHTML(course.duration)}</div></td>
+                        <td><span class="course-tag">${formattedCategory}</span></td>
+                        <td><strong>$${escapeHTML(course.price)}/mo</strong></td>
+                        <td><button class="btn btn-outline btn-sm delete-course-btn" data-id="${course.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    courseTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-course-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Delete this course permanently from the catalog?")) {
+                            fetch('/api/admin/delete-course', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    refreshData();
+                                } else {
+                                    alert(data.message);
+                                }
+                            })
+                            .catch(err => console.error("Error deleting course:", err));
+                        }
+                    });
+                });
+            };
+
+            const courseForm = document.getElementById('course-add-form');
+            courseForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('course-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Adding Course...';
+
+                const title = document.getElementById('course-title').value.trim();
+                const category = document.getElementById('course-category').value;
+                const duration = document.getElementById('course-duration').value.trim();
+                const classLimit = document.getElementById('course-limit').value.trim();
+                const price = document.getElementById('course-price').value.toString().trim();
+                const description = document.getElementById('course-desc').value.trim();
+                const imgUrl = document.getElementById('course-img-url').value.trim();
+                const fileInput = document.getElementById('course-img-file');
+
+                const formData = new FormData();
+                formData.append('title', title);
+                formData.append('category', category);
+                formData.append('duration', duration);
+                formData.append('classLimit', classLimit);
+                formData.append('price', price);
+                formData.append('description', description);
+                formData.append('imageUrl', imgUrl);
+                if (fileInput.files && fileInput.files.length > 0) {
+                    formData.append('courseImage', fileInput.files[0]);
+                }
+
+                fetch('/api/admin/add-course', {
+                    method: 'POST',
+                    headers: { 'x-admin-passcode': adminSecret },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        courseForm.reset();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error adding course:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-plus"></i> Add Program Course';
+                });
+            });
+
+            // --- FAQ Manager Handlers ---
+            const faqTbody = document.getElementById('faq-tbody');
+            const renderFaqs = () => {
+                faqTbody.innerHTML = '';
+                if (!allFaqs || allFaqs.length === 0) {
+                    faqTbody.innerHTML = '<tr><td colspan="3" class="date-text" style="text-align:center;">No FAQs published.</td></tr>';
+                    return;
+                }
+                allFaqs.forEach(faq => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${escapeHTML(faq.question)}</strong></td>
+                        <td style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHTML(faq.answer)}</td>
+                        <td><button class="btn btn-outline btn-sm delete-faq-btn" data-id="${faq.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    faqTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-faq-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Delete this FAQ item?")) {
+                            fetch('/api/admin/delete-faq', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    refreshData();
+                                } else {
+                                    alert(data.message);
+                                }
+                            })
+                            .catch(err => console.error("Error deleting FAQ:", err));
+                        }
+                    });
+                });
+            };
+
+            const faqForm = document.getElementById('faq-add-form');
+            faqForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('faq-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Publishing...';
+
+                const question = document.getElementById('faq-question').value.trim();
+                const answer = document.getElementById('faq-answer').value.trim();
+
+                fetch('/api/admin/add-faq', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                    body: JSON.stringify({ question, answer })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        faqForm.reset();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error publishing FAQ:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-plus"></i> Publish FAQ Item';
+                });
+            });
+
+            // --- Features Manager Handlers ---
+            const featureTbody = document.getElementById('feature-tbody');
+            const renderFeatures = () => {
+                featureTbody.innerHTML = '';
+                if (!allFeatures || allFeatures.length === 0) {
+                    featureTbody.innerHTML = '<tr><td colspan="3" class="date-text" style="text-align:center;">No features active.</td></tr>';
+                    return;
+                }
+                allFeatures.forEach(feat => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${escapeHTML(feat.title)}</strong><div class="date-text" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHTML(feat.description)}</div></td>
+                        <td><span class="course-tag" style="background:var(--accent-glow); border-color:var(--accent);"><i class="bx ${escapeHTML(feat.icon)}"></i> ${escapeHTML(feat.icon)}</span></td>
+                        <td><button class="btn btn-outline btn-sm delete-feat-btn" data-id="${feat.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    featureTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-feat-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Delete this feature card?")) {
+                            fetch('/api/admin/delete-feature', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    refreshData();
+                                } else {
+                                    alert(data.message);
+                                }
+                            })
+                            .catch(err => console.error("Error deleting feature:", err));
+                        }
+                    });
+                });
+            };
+
+            const featureForm = document.getElementById('feature-add-form');
+            featureForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('feature-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Saving...';
+
+                const title = document.getElementById('feature-title').value.trim();
+                const icon = document.getElementById('feature-icon').value.trim();
+                const glow = document.getElementById('feature-glow').value;
+                const description = document.getElementById('feature-desc').value.trim();
+                const bullets = document.getElementById('feature-bullets').value.trim();
+
+                fetch('/api/admin/add-feature', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                    body: JSON.stringify({ title, icon, glow, description, bullets })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        featureForm.reset();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error adding feature:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-plus"></i> Add Feature Card';
+                });
+            });
+
+            // --- Testimonials Manager Handlers ---
+            const testimonialTbody = document.getElementById('testimonial-tbody');
+            const renderTestimonials = () => {
+                testimonialTbody.innerHTML = '';
+                if (!allTestimonials || allTestimonials.length === 0) {
+                    testimonialTbody.innerHTML = '<tr><td colspan="4" class="date-text" style="text-align:center;">No testimonials.</td></tr>';
+                    return;
+                }
+                allTestimonials.forEach(t => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${escapeHTML(t.name)}</strong></td>
+                        <td><div class="date-text">${escapeHTML(t.role)}</div></td>
+                        <td><strong>${escapeHTML(t.rating)} Stars</strong></td>
+                        <td><button class="btn btn-outline btn-sm delete-test-btn" data-id="${t.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    testimonialTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-test-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Delete this testimonial feedback?")) {
+                            fetch('/api/admin/delete-testimonial', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    refreshData();
+                                } else {
+                                    alert(data.message);
+                                }
+                            })
+                            .catch(err => console.error("Error deleting testimonial:", err));
+                        }
+                    });
+                });
+            };
+
+            const testimonialForm = document.getElementById('testimonial-add-form');
+            testimonialForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('testimonial-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Saving...';
+
+                const name = document.getElementById('testimonial-name').value.trim();
+                const role = document.getElementById('testimonial-role').value.trim();
+                const rating = document.getElementById('testimonial-rating').value;
+                const review = document.getElementById('testimonial-review').value.trim();
+                const avatarUrl = document.getElementById('testimonial-avatar-url').value.trim();
+                const fileInput = document.getElementById('testimonial-avatar-file');
+
+                const formData = new FormData();
+                formData.append('name', name);
+                formData.append('role', role);
+                formData.append('rating', rating);
+                formData.append('review', review);
+                formData.append('avatarUrl', avatarUrl);
+                if (fileInput.files && fileInput.files.length > 0) {
+                    formData.append('testimonialAvatar', fileInput.files[0]);
+                }
+
+                fetch('/api/admin/add-testimonial', {
+                    method: 'POST',
+                    headers: { 'x-admin-passcode': adminSecret },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        testimonialForm.reset();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error adding testimonial:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-plus"></i> Add Testimonial';
+                });
+            });
+
+            // --- Q&A / MCQ Assignments Manager Logic ---
+            const qTypeSelect = document.getElementById('q-type');
+            const mcqFieldsContainer = document.getElementById('mcq-fields-container');
+            const mcqInputFields = document.querySelectorAll('.mcq-input-field');
+            const toggleMCQFields = () => {
+                const type = qTypeSelect.value;
+                const titleContainer = document.getElementById('q-title-container');
+                const arContainer = document.getElementById('ar-fields-container');
+                const qTitle = document.getElementById('q-title');
+                const qAssertion = document.getElementById('q-assertion');
+                const qReason = document.getElementById('q-reason');
+
+                if (type === 'mcq') {
+                    mcqFieldsContainer.style.display = 'flex';
+                    mcqInputFields.forEach(f => f.setAttribute('required', 'true'));
+                    titleContainer.style.display = 'block';
+                    qTitle.setAttribute('required', 'true');
+                    arContainer.style.display = 'none';
+                    qAssertion.removeAttribute('required');
+                    qReason.removeAttribute('required');
+                    
+                    for (let i = 0; i < 4; i++) {
+                        const opt = document.getElementById(`q-opt-${i}`);
+                        opt.readOnly = false;
+                        opt.style.opacity = '1';
+                        if (opt.value.startsWith("Both Assertion") || opt.value.startsWith("Assertion (A)")) {
+                            opt.value = "";
+                        }
+                    }
+                } else if (type === 'assertion-reason') {
+                    mcqFieldsContainer.style.display = 'flex';
+                    mcqInputFields.forEach(f => f.setAttribute('required', 'true'));
+                    titleContainer.style.display = 'none';
+                    qTitle.removeAttribute('required');
+                    arContainer.style.display = 'flex';
+                    qAssertion.setAttribute('required', 'true');
+                    qReason.setAttribute('required', 'true');
+                    
+                    document.getElementById('q-opt-0').value = "Both Assertion (A) and Reason (R) are true, and Reason (R) is the correct explanation of Assertion (A).";
+                    document.getElementById('q-opt-1').value = "Both Assertion (A) and Reason (R) are true, but Reason (R) is NOT the correct explanation of Assertion (A).";
+                    document.getElementById('q-opt-2').value = "Assertion (A) is true, but Reason (R) is false.";
+                    document.getElementById('q-opt-3').value = "Assertion (A) is false, but Reason (R) is true.";
+                    for (let i = 0; i < 4; i++) {
+                        const opt = document.getElementById(`q-opt-${i}`);
+                        opt.readOnly = true;
+                        opt.style.opacity = '0.7';
+                    }
+                } else {
+                    mcqFieldsContainer.style.display = 'none';
+                    mcqInputFields.forEach(f => f.removeAttribute('required'));
+                    titleContainer.style.display = 'block';
+                    qTitle.setAttribute('required', 'true');
+                    arContainer.style.display = 'none';
+                    qAssertion.removeAttribute('required');
+                    qReason.removeAttribute('required');
+                }
+            };
+            qTypeSelect.addEventListener('change', toggleMCQFields);
+            toggleMCQFields(); // initial run
+
+            const questionForm = document.getElementById('question-add-form');
+            questionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('question-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Publishing...';
+
+                const type = document.getElementById('q-type').value;
+                const subject = document.getElementById('q-subject').value;
+                const payload = { type, subject };
+
+                if (type === 'assertion-reason') {
+                    payload.assertion = document.getElementById('q-assertion').value.trim();
+                    payload.reason = document.getElementById('q-reason').value.trim();
+                } else {
+                    payload.title = document.getElementById('q-title').value.trim();
+                }
+
+                if (type === 'mcq' || type === 'assertion-reason') {
+                    const options = [
+                        document.getElementById('q-opt-0').value.trim(),
+                        document.getElementById('q-opt-1').value.trim(),
+                        document.getElementById('q-opt-2').value.trim(),
+                        document.getElementById('q-opt-3').value.trim()
+                    ];
+                    const correctAnswer = parseInt(document.getElementById('q-correct').value, 10);
+                    payload.options = options;
+                    payload.correctAnswer = correctAnswer;
+                }
+
+                fetch('/api/admin/add-question', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-passcode': adminSecret
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        questionForm.reset();
+                        toggleMCQFields();
+                        refreshData();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(err => console.error("Error publishing question:", err))
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-plus"></i> Publish Question';
+                });
+            });
+
+            // Render Questions List
+            const questionTbody = document.getElementById('question-tbody');
+            const renderQuestions = () => {
+                questionTbody.innerHTML = '';
+                if (allQuestions.length === 0) {
+                    questionTbody.innerHTML = '<tr><td colspan="4" class="date-text" style="text-align:center;">No questions active.</td></tr>';
+                    return;
+                }
+                allQuestions.forEach(q => {
+                    const tr = document.createElement('tr');
+                    let displayType = 'Subjective Task';
+                    if (q.type === 'mcq') displayType = 'MCQ Practice';
+                    else if (q.type === 'assertion-reason') displayType = 'Assertion-Reason';
+                    
+                    const displayTitle = q.type === 'assertion-reason' ? `Assertion: ${q.assertion}` : q.title;
+                    
+                    tr.innerHTML = `
+                        <td><strong>${escapeHTML(displayTitle)}</strong></td>
+                        <td><span class="course-tag" style="background:var(--primary-glow); border-color:var(--primary);">${displayType}</span></td>
+                        <td><span class="course-tag">${escapeHTML(q.subject)}</span></td>
+                        <td><button class="btn btn-outline btn-sm delete-q-btn" data-id="${q.id}" style="color:var(--danger); padding:0.25rem 0.5rem;"><i class="bx bx-trash"></i></button></td>
+                    `;
+                    questionTbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.delete-q-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        if (confirm("Delete this question and all student submissions for it?")) {
+                            fetch('/api/admin/delete-question', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'x-admin-passcode': adminSecret },
+                                body: JSON.stringify({ id })
+                            })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) refreshData();
+                            })
+                            .catch(err => console.error("Error deleting question:", err));
+                        }
+                    });
+                });
+            };
+
+            // Render Submissions Ledger
+            const answersTbody = document.getElementById('answers-tbody');
+            const answersEmpty = document.getElementById('answers-empty');
+            const answerSearch = document.getElementById('answer-search');
+
+            const filterAndRenderAnswers = () => {
+                const query = answerSearch.value.trim().toLowerCase();
+                const filtered = allAnswers.filter(item => {
+                    return item.studentName.toLowerCase().includes(query) ||
+                           item.studentEmail.toLowerCase().includes(query) ||
+                           item.questionTitle.toLowerCase().includes(query) ||
+                           item.questionType.toLowerCase().includes(query);
+                });
+
+                answersTbody.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    answersEmpty.style.display = 'block';
+                    return;
+                }
+
+                answersEmpty.style.display = 'none';
+
+                filtered.forEach(ans => {
+                    const tr = document.createElement('tr');
+                    
+                    let submissionDetail = '';
+                    if (ans.questionType === 'mcq') {
+                        submissionDetail = `Selected option index: <strong>${ans.choice + 1}</strong>`;
+                    } else {
+                        const textPart = ans.answerText ? `<div>Answer: <em>"${escapeHTML(ans.answerText)}"</em></div>` : '';
+                        const filePart = ans.filePath ? `<div style="margin-top:0.25rem;">Attachment: <a href="${ans.filePath}" download style="color:var(--accent); text-decoration:underline;"><i class="bx bx-download"></i> Download ${escapeHTML(ans.fileName)}</a></div>` : '';
+                        submissionDetail = textPart + filePart || 'No content';
+                    }
+
+                    let statusBadge = '';
+                    if (ans.questionType === 'mcq') {
+                        statusBadge = ans.isCorrect 
+                            ? `<span class="badge" style="background:rgba(16, 185, 129, 0.1); color:var(--success); border-color:var(--success);">Correct</span>`
+                            : `<span class="badge" style="background:rgba(239, 68, 68, 0.1); color:var(--danger); border-color:var(--danger);">Incorrect</span>`;
+                    } else {
+                        statusBadge = `<span class="badge" style="background:rgba(6, 182, 212, 0.1); color:var(--accent); border-color:var(--accent);">Submitted</span>`;
+                    }
+
+                    tr.innerHTML = `
+                        <td>
+                            <strong>${escapeHTML(ans.studentName)}</strong>
+                            <div class="date-text">${escapeHTML(ans.studentEmail)}</div>
+                        </td>
+                        <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHTML(ans.questionTitle)}">
+                            ${escapeHTML(ans.questionTitle)}
+                        </td>
+                        <td><span class="course-tag">${ans.questionType.toUpperCase()}</span></td>
+                        <td>${submissionDetail}</td>
+                        <td>${statusBadge}</td>
+                    `;
+                    answersTbody.appendChild(tr);
+                });
+            };
+            answerSearch.addEventListener('input', filterAndRenderAnswers);
+
+            // Clear Submissions Handler
+            const clearAnswersBtn = document.getElementById('clear-answers-btn');
+            clearAnswersBtn.addEventListener('click', () => {
+                if (confirm("Are you sure you want to delete all student submissions and homework files? This is irreversible.")) {
+                    fetch('/api/admin/clear-answers', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-admin-passcode': adminSecret
+                        }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) refreshData();
+                    })
+                    .catch(err => console.error("Error clearing submissions:", err));
+                }
+            });
+
+            // HTML Escape helper
+            function escapeHTML(str) {
+                if (str === null || str === undefined) return '';
+                return String(str).replace(/[&<>'"]/g, 
+                    tag => ({
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        "'": '&#39;',
+                        '"': '&quot;'
+                    }[tag] || tag)
+                );
+            }
+
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What's New at Alpha Academy - Daily updates, announcements, schedules, and notifications.">
+    <title>What's New | Alpha Academy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="site-logo">
+                <span class="logo-text" id="brand-text">ALPHA <span class="accent-text" id="brand-accent">ACADEMY</span></span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Icon -->
+            <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
+                <i class="bx bx-menu-alt-right"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="whats-new.html" class="nav-link active">What's New</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="materials.html" class="nav-link">Study Material</a></li>
+                    <li><a href="finder.html" class="nav-link">Program Finder</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact & FAQs</a></li>
+                    <li><a href="practice.html" class="nav-link">Practice Portal</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="bx bx-sun sun-icon"></i>
+                    <i class="bx bx-moon moon-icon"></i>
+                </button>
+                <a href="finder.html" class="btn btn-primary nav-cta">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding-top: 100px;">
+        
+        <!-- Announcements Alert Section -->
+        <div id="announcements-area" style="display: none; padding: 40px 0 0 0;">
+            <div class="container" id="announcements-container">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+
+        <!-- What's New Feed Section -->
+        <section class="whats-new-section">
+            <div class="container">
+                <div class="section-header reveal active">
+                    <span class="badge">DAILY FEED</span>
+                    <h2 class="section-title">What's New at Alpha</h2>
+                    <p class="section-subtitle">Catch up with our daily activities, schedules, recent results, and upcoming events.</p>
+                </div>
+                
+                <div class="news-feed-grid" id="whats-new-feed-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 1rem;">
+                    <!-- Injected dynamically -->
+                </div>
+
+                <div class="empty-state" id="whats-new-student-empty" style="display: none; text-align: center; padding: 3rem 0; color: var(--text-muted);">
+                    <i class="bx bx-news" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>No feed updates published today. Check back later!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section" style="background: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header reveal active">
+                    <span class="badge">SUCCESS STORIES</span>
+                    <h2 class="section-title">Hear From Our Academic Achievers</h2>
+                    <p class="section-subtitle">Real results from dedication and systematic coaching. Explore reviews from our parents and pupils.</p>
+                </div>
+
+                <div class="testimonials-carousel-wrapper reveal active">
+                    <div class="testimonial-track" id="testimonial-track">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide glass-card">
+                            <div class="testimonial-header">
+                                <div class="student-avatar-box">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Priya Sharma" class="student-avatar">
+                                </div>
+                                <div class="student-meta">
+                                    <h4>Priya Sharma</h4>
+                                    <span class="achievement-badge">IIT Delhi, CSE (AIR 342)</span>
+                                </div>
+                                <div class="rating-stars">
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"Alpha Academy completely structured my JEE study cycle. The dynamic testing reports pin-pointed precisely where I was losing accuracy. The teachers were available for doubt resolution, even at 10 PM!"</p>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide glass-card">
+                            <div class="testimonial-header">
+                                <div class="student-avatar-box">
+                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" alt="Aman Gupta" class="student-avatar">
+                                </div>
+                                <div class="student-meta">
+                                    <h4>Aman Gupta</h4>
+                                    <span class="achievement-badge">Score: 98.4% CBSE Boards</span>
+                                </div>
+                                <div class="rating-stars">
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"The teachers break down complicated physics equations into easy graphics. I was averaging 80% in mathematics, but with Alpha's continuous Mock examinations, I ended up getting 99 in boards."</p>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide glass-card">
+                            <div class="testimonial-header">
+                                <div class="student-avatar-box">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Rohan Verma" class="student-avatar">
+                                </div>
+                                <div class="student-meta">
+                                    <h4>Dr. Rohan Verma</h4>
+                                    <span class="achievement-badge">AIIMS New Delhi (AIR 84)</span>
+                                </div>
+                                <div class="rating-stars">
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                    <i class="bx bxs-star yellow-star"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">"The systematic module for NEET Biology made retention highly intuitive. Alpha Academy teaches key naming shortcuts and visual tricks that saved me immense minutes during the actual exam pressure."</p>
+                        </div>
+                    </div>
+
+                    <!-- Slider Controls -->
+                    <div class="carousel-controls">
+                        <button class="carousel-control-btn" id="carousel-prev" aria-label="Previous Testimonial"><i class="bx bx-chevron-left"></i></button>
+                        <div class="carousel-indicators" id="carousel-indicators">
+                            <span class="indicator-dot active" data-index="0"></span>
+                            <span class="indicator-dot" data-index="1"></span>
+                            <span class="indicator-dot" data-index="2"></span>
+                        </div>
+                        <button class="carousel-control-btn" id="carousel-next" aria-label="Next Testimonial"><i class="bx bx-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="footer-logo">
+                    <span class="logo-text" id="footer-brand-text">ALPHA <span class="accent-text" id="footer-brand-accent">ACADEMY</span></span>
+                </a>
+                <p class="brand-desc">Shaping future doctors, engineers, and board toppers with structured educational programs, mock testing engines, and expert counseling.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="bx bxl-youtube"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="whats-new.html">What's New</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="materials.html">Study Material</a></li>
+                    <li><a href="finder.html">Program Finder</a></li>
+                    <li><a href="practice.html">Practice Portal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Academic Tracks</h4>
+                <ul>
+                    <li><a href="courses.html">Advanced Physics</a></li>
+                    <li><a href="courses.html">Higher Mathematics</a></li>
+                    <li><a href="courses.html">Alpha Foundation</a></li>
+                    <li><a href="courses.html">IIT-JEE Elite Prep</a></li>
+                    <li><a href="courses.html">NEET Medical Prep</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to get monthly notes, exam alerts, and educational newsletters.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your Email address" required aria-label="Email address">
+                    <button type="submit" aria-label="Subscribe"><i class="bx bx-paper-plane"></i></button>
+                </form>
+                <span class="newsletter-success" id="newsletter-success">Subscribed successfully!</span>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Alpha Academy. All Rights Reserved. Designed for premium scholastic coaching.</p>
+            <a href="index.html" class="back-to-top" id="back-to-top-btn" aria-label="Back to Top"><i class="bx bx-up-arrow-alt"></i></a>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

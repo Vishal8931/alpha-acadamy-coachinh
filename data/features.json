@@ -1,0 +1,46 @@
+[
+  {
+    "id": "feat_1",
+    "title": "Distinguished Faculty",
+    "description": "Learn from veteran educators, PhD holders, and IIT/NEET alumni who understand precise examiner expectations.",
+    "icon": "bx-group",
+    "glow": "cyan-glow",
+    "bullets": [
+      "Small batch size limitations",
+      "Personalized focus modules"
+    ]
+  },
+  {
+    "id": "feat_2",
+    "title": "Deep analytics & Testing",
+    "description": "Weekly computer-based test simulator tracking individual speed, accuracy, and topic weaknesses.",
+    "icon": "bx-line-chart",
+    "glow": "blue-glow",
+    "bullets": [
+      "Personalized performance reports",
+      "Predictive JEE/NEET rank scorecards"
+    ]
+  },
+  {
+    "id": "feat_3",
+    "title": "Tailored Dynamic Modules",
+    "description": "Proprietary textbook and workbook series compiled by curriculum designers, adapted to current patterns.",
+    "icon": "bx-book-open",
+    "glow": "green-glow",
+    "bullets": [
+      "Structured homework programs",
+      "Comprehensive formula sheets"
+    ]
+  },
+  {
+    "id": "feat_4",
+    "title": "24/7 Instant Doubt Engine",
+    "description": "Stuck on a tricky homework problem late at night? Snap a photo and submit it to our dedicated online doubt forum.",
+    "icon": "bx-message-rounded-dots",
+    "glow": "purple-glow",
+    "bullets": [
+      "Under 15-minute video solutions",
+      "Peer learning communities"
+    ]
+  }
+]

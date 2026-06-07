@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alpha Academy Practice Portal - Solve interactive MCQs and submit subjective homework assignments with instant feedback.">
+    <title>Practice Portal | Alpha Academy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .practice-hero {
+            padding: 100px 0 40px 0;
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.05) 0%, rgba(8, 12, 20, 0) 100%);
+            text-align: center;
+        }
+
+        .practice-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Profile Card Styles */
+        .profile-card {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+        }
+
+        .profile-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .profile-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        @media (max-width: 768px) {
+            .profile-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-locked-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .profile-info-items {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-info-item {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .profile-info-item strong {
+            color: var(--text-primary);
+            margin-left: 0.25rem;
+        }
+
+        /* Practice Area Filter Header */
+        .practice-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .subject-filter-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .subject-filter-select {
+            padding: 0.5rem 1.5rem 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            transition: all var(--transition-normal);
+        }
+
+        .subject-filter-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        /* Grid & Cards */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 480px) {
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .question-card {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .question-subject {
+            align-self: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .question-title-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            flex-grow: 0;
+        }
+
+        /* MCQ Options */
+        .mcq-options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        .mcq-option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0.85rem 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.01);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all var(--transition-normal);
+        }
+
+        .mcq-option-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        .mcq-option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .mcq-letter {
+            font-weight: 700;
+            margin-right: 0.75rem;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: var(--font-heading);
+        }
+
+        /* MCQ Correct/Incorrect States */
+        .mcq-option-btn.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--success);
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+        }
+
+        .mcq-option-btn.correct .mcq-letter {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .mcq-option-btn.incorrect {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.08);
+            color: var(--danger);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.1);
+        }
+
+        .mcq-option-btn.incorrect .mcq-letter {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        /* MCQ Success overlays */
+        .mcq-result-feedback {
+            margin-top: auto;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .mcq-result-feedback.correct {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .mcq-result-feedback.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* Subjective Forms */
+        .subjective-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .textarea-wrapper textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            resize: vertical;
+            min-height: 100px;
+            transition: all var(--transition-normal);
+        }
+
+        .textarea-wrapper textarea:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        /* Drag-and-drop / File upload area */
+        .file-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.01);
+            position: relative;
+            transition: all var(--transition-normal);
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .file-upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-area i {
+            font-size: 2.25rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            transition: color var(--transition-fast);
+        }
+
+        .file-upload-area:hover i {
+            color: var(--primary);
+        }
+
+        .file-upload-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .file-upload-text strong {
+            color: var(--primary);
+        }
+
+        .selected-file-badge {
+            margin-top: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Success Box Inside Card */
+        .card-success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-success-overlay.active {
+            transform: translateY(0);
+        }
+
+        .card-success-overlay i {
+            font-size: 3.5rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .card-success-overlay h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-success-overlay p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Assertion-Reason callout boxes */
+        .ar-callout-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ar-block {
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+        }
+
+        .ar-block.assertion {
+            border-left: 4px solid var(--accent);
+        }
+
+        .ar-block.reason {
+            border-left: 4px solid #a855f7;
+        }
+
+        .ar-block-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .ar-block.assertion .ar-block-label {
+            color: var(--accent);
+        }
+        
+        .ar-block.reason .ar-block-label {
+            color: #a855f7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="site-logo">
+                <span class="logo-text" id="brand-text">ALPHA <span class="accent-text" id="brand-accent">ACADEMY</span></span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Icon -->
+            <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
+                <i class="bx bx-menu-alt-right"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="whats-new.html" class="nav-link">What's New</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="materials.html" class="nav-link">Study Material</a></li>
+                    <li><a href="finder.html" class="nav-link">Program Finder</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact & FAQs</a></li>
+                    <li><a href="practice.html" class="nav-link active">Practice Portal</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="bx bx-sun sun-icon"></i>
+                    <i class="bx bx-moon moon-icon"></i>
+                </button>
+                <a href="finder.html" class="btn btn-primary nav-cta">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="practice-hero">
+            <div class="container">
+                <span class="badge"><i class="bx bx-dumbbell"></i> Student Practice Portal</span>
+                <h1 style="margin-top: 1rem; font-size: 2.5rem;"><span class="gradient-text">Sharpen Your Skills.</span> Test Yourself.</h1>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0.5rem auto 0 auto; font-size: 0.95rem;">
+                    Practice real-time MCQ sheets with instant feedback and submit assignments/subjective homework assigned by your mentors.
+                </p>
+            </div>
+        </section>
+
+        <!-- Practice Content Container -->
+        <section style="padding-bottom: 80px;">
+            <div class="practice-container">
+                
+                <!-- Profile Block (Required for answer records) -->
+                <div class="profile-card glass-card" id="profile-container">
+                    <!-- Dynamic state: Form vs Locked Details -->
+                    <div id="profile-edit-state">
+                        <div class="profile-title">
+                            <i class="bx bx-user-circle accent-text" style="font-size: 1.5rem;"></i>
+                            <h3>Set Student Profile</h3>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.25rem;">
+                            Before answering questions, please specify your details. This links your submissions to your counselor/teacher for grading.
+                        </p>
+                        <form id="profile-form">
+                            <div class="profile-form-grid">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="student-name-input">Full Name</label>
+                                    <div class="input-wrapper">
+                                        <i class="bx bx-user input-icon"></i>
+                                        <input type="text" id="student-name-input" placeholder="Your Name" required>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="student-email-input">Email Address</label>
+                                    <div class="input-wrapper">
+                                        <i class="bx bx-envelope input-icon"></i>
+                                        <input type="email" id="student-email-input" placeholder="student@example.com" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="height: 47px; white-space: nowrap;">
+                                    <i class="bx bx-lock-alt"></i> Lock Profile
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="profile-locked-state" style="display: none;">
+                        <div class="profile-locked-box">
+                            <div>
+                                <div class="profile-title" style="margin-bottom: 0.75rem;">
+                                    <i class="bx bx-checkbox-checked" style="color: var(--success); font-size: 1.65rem;"></i>
+                                    <h3>Student Profile Active</h3>
+                                </div>
+                                <div class="profile-info-items">
+                                    <div class="profile-info-item">
+                                        Name: <strong id="locked-name-display">Priya Sharma</strong>
+                                    </div>
+                                    <div class="profile-info-item">
+                                        Email: <strong id="locked-email-display">priya@example.com</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="edit-profile-btn" class="btn btn-secondary btn-sm">
+                                <i class="bx bx-edit"></i> Edit Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation/Filter Header -->
+                <div class="practice-header-row">
+                    <!-- Tabs -->
+                    <div class="filter-container" style="margin-top: 0;">
+                        <button class="filter-btn active" id="tab-mcq" onclick="switchTab('mcq')">MCQ Exercises</button>
+                        <button class="filter-btn" id="tab-assertion-reason" onclick="switchTab('assertion-reason')">Assertion-Reason</button>
+                        <button class="filter-btn" id="tab-subjective" onclick="switchTab('subjective')">Subjective Homework</button>
+                    </div>
+
+                    <!-- Subject filter -->
+                    <div class="subject-filter-wrapper">
+                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Filter Subject:</span>
+                        <select class="subject-filter-select" id="subject-filter" onchange="filterQuestions()">
+                            <option value="all">All Subjects</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Other">Other Subjects</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none; text-align: center; padding: 4rem 2rem; color: var(--text-muted);">
+                    <i class="bx bx-question-mark" style="font-size: 3.5rem; margin-bottom: 1rem;"></i>
+                    <h3>No assignments published.</h3>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Check back later or contact your mentors for questions.</p>
+                </div>
+
+                <!-- Questions Loading Spinner -->
+                <div id="loading-spinner" style="text-align: center; padding: 3rem 0;">
+                    <i class="bx bx-loader-alt bx-spin" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.85rem;">Retrieving active assignments...</p>
+                </div>
+
+                <!-- Questions List Grid -->
+                <div class="questions-grid" id="questions-grid" style="display: none;">
+                    <!-- Loaded dynamically -->
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="footer-logo">
+                    <span class="logo-text" id="footer-brand-text">ALPHA <span class="accent-text" id="footer-brand-accent">ACADEMY</span></span>
+                </a>
+                <p class="brand-desc">Shaping future doctors, engineers, and board toppers with structured educational programs, mock testing engines, and expert counseling.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="bx bxl-youtube"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="whats-new.html">What's New</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="materials.html">Study Material</a></li>
+                    <li><a href="finder.html">Program Finder</a></li>
+                    <li><a href="practice.html">Practice Portal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Academic Tracks</h4>
+                <ul>
+                    <li><a href="courses.html">Advanced Physics</a></li>
+                    <li><a href="courses.html">Higher Mathematics</a></li>
+                    <li><a href="courses.html">Alpha Foundation</a></li>
+                    <li><a href="courses.html">IIT-JEE Elite Prep</a></li>
+                    <li><a href="courses.html">NEET Medical Prep</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to get monthly notes, exam alerts, and educational newsletters.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your Email address" required aria-label="Email address">
+                    <button type="submit" aria-label="Subscribe"><i class="bx bx-paper-plane"></i></button>
+                </form>
+                <span class="newsletter-success" id="newsletter-success">Subscribed successfully!</span>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Alpha Academy. All Rights Reserved. Designed for premium scholastic coaching.</p>
+            <a href="index.html" class="back-to-top" id="back-to-top-btn" aria-label="Back to Top"><i class="bx bx-up-arrow-alt"></i></a>
+        </div>
+    </footer>
+
+    <!-- Script Files -->
+    <script src="script.js"></script>
+    <script>
+        // Global variables
+        let allQuestions = [];
+        let currentActiveTab = 'mcq'; // 'mcq', 'assertion-reason' or 'subjective'
+        let studentDetails = { name: '', email: '' };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initProfile();
+            fetchQuestions();
+        });
+
+        // 1. Profile Logic
+        function initProfile() {
+            const savedName = localStorage.getItem('alpha_student_name');
+            const savedEmail = localStorage.getItem('alpha_student_email');
+            
+            const editState = document.getElementById('profile-edit-state');
+            const lockedState = document.getElementById('profile-locked-state');
+            const profileForm = document.getElementById('profile-form');
+            const editBtn = document.getElementById('edit-profile-btn');
+
+            if (savedName && savedEmail) {
+                studentDetails.name = savedName;
+                studentDetails.email = savedEmail;
+                
+                document.getElementById('locked-name-display').textContent = savedName;
+                document.getElementById('locked-email-display').textContent = savedEmail;
+                
+                editState.style.display = 'none';
+                lockedState.style.display = 'block';
+            } else {
+                editState.style.display = 'block';
+                lockedState.style.display = 'none';
+            }
+
+            profileForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nameVal = document.getElementById('student-name-input').value.trim();
+                const emailVal = document.getElementById('student-email-input').value.trim().toLowerCase();
+
+                if (nameVal && emailVal) {
+                    localStorage.setItem('alpha_student_name', nameVal);
+                    localStorage.setItem('alpha_student_email', emailVal);
+                    
+                    studentDetails.name = nameVal;
+                    studentDetails.email = emailVal;
+
+                    document.getElementById('locked-name-display').textContent = nameVal;
+                    document.getElementById('locked-email-display').textContent = emailVal;
+                    
+                    editState.style.display = 'none';
+                    lockedState.style.display = 'block';
+
+                    // Re-render questions in case they were disabled/locked
+                    renderQuestions();
+                }
+            });
+
+            editBtn.addEventListener('click', () => {
+                document.getElementById('student-name-input').value = studentDetails.name;
+                document.getElementById('student-email-input').value = studentDetails.email;
+                
+                editState.style.display = 'block';
+                lockedState.style.display = 'none';
+            });
+        }
+
+        // Check if student profile is complete
+        function verifyProfileLocked() {
+            if (!studentDetails.name || !studentDetails.email) {
+                const container = document.getElementById('profile-container');
+                container.style.boxShadow = '0 0 20px rgba(239, 68, 68, 0.4)';
+                container.style.borderColor = 'var(--danger)';
+                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                setTimeout(() => {
+                    container.style.boxShadow = 'var(--card-shadow)';
+                    container.style.borderColor = 'var(--border-color)';
+                }, 2000);
+                
+                return false;
+            }
+            return true;
+        }
+
+        // 2. Fetching Questions
+        function fetchQuestions() {
+            const spinner = document.getElementById('loading-spinner');
+            const grid = document.getElementById('questions-grid');
+            const empty = document.getElementById('empty-state');
+
+            spinner.style.display = 'block';
+            grid.style.display = 'none';
+            empty.style.display = 'none';
+
+            fetch('/api/questions')
+                .then(res => res.json())
+                .then(resData => {
+                    spinner.style.display = 'none';
+                    if (resData.success) {
+                        allQuestions = resData.data || [];
+                        renderQuestions();
+                    } else {
+                        empty.style.display = 'block';
+                    }
+                })
+                .catch(err => {
+                    console.error('Fetch questions error:', err);
+                    spinner.style.display = 'none';
+                    empty.style.display = 'block';
+                });
+        }
+
+        // 3. Render and filter
+        function switchTab(tabName) {
+            currentActiveTab = tabName;
+            document.getElementById('tab-mcq').classList.toggle('active', tabName === 'mcq');
+            document.getElementById('tab-assertion-reason').classList.toggle('active', tabName === 'assertion-reason');
+            document.getElementById('tab-subjective').classList.toggle('active', tabName === 'subjective');
+            renderQuestions();
+        }
+
+        function filterQuestions() {
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const grid = document.getElementById('questions-grid');
+            const empty = document.getElementById('empty-state');
+            const selectedSubject = document.getElementById('subject-filter').value;
+
+            // Clear previous grid contents
+            grid.innerHTML = '';
+
+            // Filter questions based on type and selected subject
+            const filtered = allQuestions.filter(q => {
+                const matchesType = q.type === currentActiveTab;
+                const matchesSubject = (selectedSubject === 'all') || (q.subject.toLowerCase() === selectedSubject.toLowerCase());
+                return matchesType && matchesSubject;
+            });
+
+            if (filtered.length === 0) {
+                grid.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            grid.style.display = 'grid';
+
+            filtered.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'question-card glass-card';
+                card.id = `card-${q.id}`;
+
+                // Subject Badge Class Resolver
+                let badgeClass = 'badge';
+                const sub = q.subject.toLowerCase();
+                if (sub === 'physics') badgeClass += ' badge-physics';
+                else if (sub === 'mathematics' || sub === 'maths') badgeClass += ' badge-math';
+                else if (sub === 'chemistry') badgeClass += ' badge-chem';
+                else if (sub === 'biology') badgeClass += ' badge-bio';
+
+                // Subject Badges Styling Resolver
+                let styleStr = 'background: rgba(37,99,235,0.15); color: var(--primary-hover); border-color: rgba(37,99,235,0.3);';
+                if (sub === 'physics') {
+                    styleStr = 'background: rgba(6, 182, 212, 0.15); color: var(--accent); border-color: rgba(6, 182, 212, 0.3);';
+                } else if (sub === 'mathematics' || sub === 'maths') {
+                    styleStr = 'background: rgba(245, 158, 11, 0.15); color: var(--warning); border-color: rgba(245, 158, 11, 0.3);';
+                } else if (sub === 'chemistry') {
+                    styleStr = 'background: rgba(168, 85, 247, 0.15); color: #a855f7; border-color: rgba(168, 85, 247, 0.3);';
+                } else if (sub === 'biology') {
+                    styleStr = 'background: rgba(16, 185, 129, 0.15); color: var(--success); border-color: rgba(16, 185, 129, 0.3);';
+                }
+
+                // Render MCQ or Assertion-Reason Type
+                if (q.type === 'mcq' || q.type === 'assertion-reason') {
+                    let optionsHTML = '';
+                    const letters = ['A', 'B', 'C', 'D'];
+                    
+                    q.options.forEach((opt, idx) => {
+                        optionsHTML += `
+                            <button class="mcq-option-btn" onclick="submitMCQAnswer('${q.id}', ${idx})" id="opt-${q.id}-${idx}">
+                                <span class="mcq-letter">${letters[idx]}</span>
+                                <span class="mcq-text">${escapeHTML(opt)}</span>
+                            </button>
+                        `;
+                    });
+
+                    if (q.type === 'assertion-reason') {
+                        card.innerHTML = `
+                            <span class="badge question-subject" style="${styleStr}">${escapeHTML(q.subject)}</span>
+                            <div class="ar-callout-container">
+                                <div class="ar-block assertion">
+                                    <div class="ar-block-label"><i class="bx bx-info-circle"></i> Assertion (A) / कथन</div>
+                                    <div>${escapeHTML(q.assertion || '')}</div>
+                                </div>
+                                <div class="ar-block reason">
+                                    <div class="ar-block-label"><i class="bx bx-help-circle"></i> Reason (R) / कारण</div>
+                                    <div>${escapeHTML(q.reason || '')}</div>
+                                </div>
+                            </div>
+                            <div class="mcq-options-container" id="options-box-${q.id}">
+                                ${optionsHTML}
+                            </div>
+                            <div id="feedback-${q.id}"></div>
+                        `;
+                    } else {
+                        card.innerHTML = `
+                            <span class="badge question-subject" style="${styleStr}">${escapeHTML(q.subject)}</span>
+                            <h3 class="question-title-text">${escapeHTML(q.title)}</h3>
+                            <div class="mcq-options-container" id="options-box-${q.id}">
+                                ${optionsHTML}
+                            </div>
+                            <div id="feedback-${q.id}"></div>
+                        `;
+                    }
+                } 
+                // Render Subjective Type
+                else {
+                    card.innerHTML = `
+                        <!-- Success overlay -->
+                        <div class="card-success-overlay" id="success-overlay-${q.id}">
+                            <i class="bx bx-check-circle"></i>
+                            <h4>Assignment Submitted!</h4>
+                            <p>Your response and attachments have been filed successfully.</p>
+                            <button class="btn btn-secondary btn-sm" onclick="resetCardForm('${q.id}')">Submit Another Response</button>
+                        </div>
+
+                        <span class="badge question-subject" style="${styleStr}">${escapeHTML(q.subject)}</span>
+                        <h3 class="question-title-text">${escapeHTML(q.title)}</h3>
+                        
+                        <form class="subjective-form" id="form-${q.id}" onsubmit="submitSubjectiveAnswer(event, '${q.id}')">
+                            <div class="textarea-wrapper">
+                                <textarea placeholder="Type your answer / response notes here..." id="text-${q.id}" required></textarea>
+                            </div>
+                            
+                            <div class="file-upload-area">
+                                <input type="file" id="file-${q.id}" onchange="updateFileDisplay('${q.id}')" accept=".pdf,image/*">
+                                <i class="bx bx-cloud-upload"></i>
+                                <div class="file-upload-text">
+                                    <strong>Click to upload</strong> or drag file here
+                                    <br><span style="font-size: 0.75rem; color: var(--text-muted);">PDF or Images (Max 10MB)</span>
+                                </div>
+                                <div class="selected-file-badge" id="file-badge-${q.id}">
+                                    <i class="bx bx-file"></i>
+                                    <span id="file-name-${q.id}">filename.pdf</span>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary submit-btn">
+                                <i class="bx bx-send"></i> Submit Homework
+                            </button>
+                        </form>
+                    `;
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // 4. Submit MCQ Answer
+        function submitMCQAnswer(questionId, selectedIndex) {
+            if (!verifyProfileLocked()) return;
+
+            const buttons = document.querySelectorAll(`#options-box-${questionId} .mcq-option-btn`);
+            // Disable all buttons immediately
+            buttons.forEach(btn => btn.disabled = true);
+
+            const formData = new URLSearchParams();
+            formData.append('questionId', questionId);
+            formData.append('studentName', studentDetails.name);
+            formData.append('studentEmail', studentDetails.email);
+            formData.append('choiceIndex', selectedIndex);
+
+            fetch('/api/submit-answer', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: formData.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                const feedbackDiv = document.getElementById(`feedback-${questionId}`);
+                if (data.success) {
+                    const isCorrect = data.isCorrect;
+                    const correctChoice = parseInt(data.correctAnswer, 10);
+
+                    // Add coloring classes
+                    buttons.forEach((btn, idx) => {
+                        if (idx === correctChoice) {
+                            btn.classList.add('correct');
+                        }
+                        if (idx === selectedIndex && !isCorrect) {
+                            btn.classList.add('incorrect');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        feedbackDiv.innerHTML = `
+                            <div class="mcq-result-feedback correct">
+                                <i class="bx bx-smile"></i> Correct! Outstanding Job!
+                            </div>
+                        `;
+                    } else {
+                        const correctLetter = ['A', 'B', 'C', 'D'][correctChoice];
+                        feedbackDiv.innerHTML = `
+                            <div class="mcq-result-feedback incorrect">
+                                <i class="bx bx-info-circle"></i> Incorrect. Correct option was ${correctLetter}.
+                            </div>
+                        `;
+                    }
+                } else {
+                    // Re-enable if error
+                    buttons.forEach(btn => btn.disabled = false);
+                    alert(data.message || 'Submission error');
+                }
+            })
+            .catch(err => {
+                console.error('MCQ submit error:', err);
+                buttons.forEach(btn => btn.disabled = false);
+            });
+        }
+
+        // 5. Update File Uploader label
+        function updateFileDisplay(questionId) {
+            const fileInput = document.getElementById(`file-${questionId}`);
+            const badge = document.getElementById(`file-badge-${questionId}`);
+            const labelSpan = document.getElementById(`file-name-${questionId}`);
+
+            if (fileInput.files.length > 0) {
+                labelSpan.textContent = fileInput.files[0].name;
+                badge.style.display = 'inline-flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // 6. Submit Subjective Homework
+        function submitSubjectiveAnswer(event, questionId) {
+            event.preventDefault();
+            if (!verifyProfileLocked()) return;
+
+            const textVal = document.getElementById(`text-${questionId}`).value.trim();
+            const fileInput = document.getElementById(`file-${questionId}`);
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+
+            if (!textVal) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Submitting...';
+
+            const payload = new FormData();
+            payload.append('questionId', questionId);
+            payload.append('studentName', studentDetails.name);
+            payload.append('studentEmail', studentDetails.email);
+            payload.append('answerText', textVal);
+            if (fileInput.files.length > 0) {
+                payload.append('answerFile', fileInput.files[0]);
+            }
+
+            fetch('/api/submit-answer', {
+                method: 'POST',
+                body: payload
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const overlay = document.getElementById(`success-overlay-${questionId}`);
+                    overlay.classList.add('active');
+                } else {
+                    alert(data.message || 'Submission failed.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-send"></i> Submit Homework';
+                }
+            })
+            .catch(err => {
+                console.error('Subjective submit error:', err);
+                alert('An error occurred during upload.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bx bx-send"></i> Submit Homework';
+            });
+        }
+
+        // Reset Card Form
+        function resetCardForm(questionId) {
+            const overlay = document.getElementById(`success-overlay-${questionId}`);
+            overlay.classList.remove('active');
+            
+            const form = document.getElementById(`form-${questionId}`);
+            form.reset();
+            
+            const badge = document.getElementById(`file-badge-${questionId}`);
+            badge.style.display = 'none';
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="bx bx-send"></i> Submit Homework';
+        }
+
+        // HTML escaping helper
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>

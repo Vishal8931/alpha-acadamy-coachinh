@@ -1,0 +1,26 @@
+[
+  {
+    "id": "test_1",
+    "name": "Priya Sharma",
+    "role": "IIT Delhi, CSE (AIR 342)",
+    "rating": 5,
+    "review": "Alpha Academy completely structured my JEE study cycle. The dynamic testing reports pin-pointed precisely where I was losing accuracy. The teachers were available for doubt resolution, even at 10 PM!",
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+  },
+  {
+    "id": "test_2",
+    "name": "Aman Gupta",
+    "role": "Score: 98.4% CBSE Boards",
+    "rating": 5,
+    "review": "The teachers break down complicated physics equations into easy graphics. I was averaging 80% in mathematics, but with Alpha's continuous Mock examinations, I ended up getting 99 in boards.",
+    "avatarUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80"
+  },
+  {
+    "id": "test_3",
+    "name": "Dr. Rohan Verma",
+    "role": "AIIMS New Delhi (AIR 84)",
+    "rating": 5,
+    "review": "The systematic module for NEET Biology made retention highly intuitive. Alpha Academy teaches key naming shortcuts and visual tricks that saved me immense minutes during the actual exam pressure.",
+    "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
+  }
+]

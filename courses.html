@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alpha Academy Programs - Browse our secondary science, foundation, and competitive exam preparation tracks.">
+    <title>Our Courses | Alpha Academy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="site-logo">
+                <span class="logo-text" id="brand-text">ALPHA <span class="accent-text" id="brand-accent">ACADEMY</span></span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Icon -->
+            <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
+                <i class="bx bx-menu-alt-right"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="whats-new.html" class="nav-link">What's New</a></li>
+                    <li><a href="courses.html" class="nav-link active">Courses</a></li>
+                    <li><a href="materials.html" class="nav-link">Study Material</a></li>
+                    <li><a href="finder.html" class="nav-link">Program Finder</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact & FAQs</a></li>
+                    <li><a href="practice.html" class="nav-link">Practice Portal</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="bx bx-sun sun-icon"></i>
+                    <i class="bx bx-moon moon-icon"></i>
+                </button>
+                <a href="finder.html" class="btn btn-primary nav-cta">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding-top: 80px;">
+        
+        <!-- Courses Section -->
+        <section class="courses-section" id="courses">
+            <div class="container">
+                <div class="section-header reveal active">
+                    <span class="badge">OUR PROGRAMS</span>
+                    <h2 class="section-title">Nurturing Excellence Across All Grades</h2>
+                    <p class="section-subtitle">Select from our meticulously designed educational tracks custom-tailored for your unique academic ambitions.</p>
+                    
+                    <!-- Course Search and Filters -->
+                    <div class="material-search-row" style="display: flex; gap: 1rem; max-width: 700px; margin: 2rem auto 0 auto; flex-wrap: wrap; justify-content: center; width: 100%;">
+                        <div class="input-wrapper" style="flex: 2; min-width: 280px; position: relative;">
+                            <input type="text" id="course-search-input" placeholder="Search courses by name, grade, or topic..." style="padding-left: 2.75rem; border-radius: 30px;">
+                            <i class="bx bx-search input-icon" style="left: 15px; font-size: 1.15rem; color: var(--text-muted); position: absolute; pointer-events: none;"></i>
+                        </div>
+                        <div class="filter-container" style="margin-top: 0; display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; align-items: center;">
+                            <button class="filter-btn active" data-filter="all">All Tracks</button>
+                            <button class="filter-btn" data-filter="science">Secondary Science</button>
+                            <button class="filter-btn" data-filter="foundation">Foundation (8-10)</button>
+                            <button class="filter-btn" data-filter="competitive">Competitive Prep</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="courses-grid" id="courses-grid-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; margin-top: 1rem;">
+                    <!-- Dynamic Course cards will be loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="courses-empty-state" style="display: none; text-align: center; padding: 4rem 2rem; color: var(--text-muted);">
+                    <i class="bx bx-search" style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--text-muted);"></i>
+                    <h3>No matching courses found.</h3>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Try searching for a different keyword or select another category.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="footer-logo">
+                    <span class="logo-text" id="footer-brand-text">ALPHA <span class="accent-text" id="footer-brand-accent">ACADEMY</span></span>
+                </a>
+                <p class="brand-desc">Shaping future doctors, engineers, and board toppers with structured educational programs, mock testing engines, and expert counseling.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="bx bxl-youtube"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="whats-new.html">What's New</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="materials.html">Study Material</a></li>
+                    <li><a href="finder.html">Program Finder</a></li>
+                    <li><a href="practice.html">Practice Portal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Academic Tracks</h4>
+                <ul>
+                    <li><a href="courses.html">Advanced Physics</a></li>
+                    <li><a href="courses.html">Higher Mathematics</a></li>
+                    <li><a href="courses.html">Alpha Foundation</a></li>
+                    <li><a href="courses.html">IIT-JEE Elite Prep</a></li>
+                    <li><a href="courses.html">NEET Medical Prep</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to get monthly notes, exam alerts, and educational newsletters.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your Email address" required aria-label="Email address">
+                    <button type="submit" aria-label="Subscribe"><i class="bx bx-paper-plane"></i></button>
+                </form>
+                <span class="newsletter-success" id="newsletter-success">Subscribed successfully!</span>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Alpha Academy. All Rights Reserved. Designed for premium scholastic coaching.</p>
+            <a href="index.html" class="back-to-top" id="back-to-top-btn" aria-label="Back to Top"><i class="bx bx-up-arrow-alt"></i></a>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

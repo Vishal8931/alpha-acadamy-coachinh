@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Alpha Academy - Connect with our admissions counselors, find our campus, and read our frequently answered queries.">
+    <title>Contact & FAQs | Alpha Academy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-area" id="nav-logo">
+                <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="site-logo">
+                <span class="logo-text" id="brand-text">ALPHA <span class="accent-text" id="brand-accent">ACADEMY</span></span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Icon -->
+            <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
+                <i class="bx bx-menu-alt-right"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="whats-new.html" class="nav-link">What's New</a></li>
+                    <li><a href="courses.html" class="nav-link">Courses</a></li>
+                    <li><a href="materials.html" class="nav-link">Study Material</a></li>
+                    <li><a href="finder.html" class="nav-link">Program Finder</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact & FAQs</a></li>
+                    <li><a href="practice.html" class="nav-link">Practice Portal</a></li>
+                </ul>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="bx bx-sun sun-icon"></i>
+                    <i class="bx bx-moon moon-icon"></i>
+                </button>
+                <a href="finder.html" class="btn btn-primary nav-cta">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding-top: 80px;">
+
+        <!-- FAQs Section -->
+        <section class="faq-section" id="faq" style="padding-top: 4rem;">
+            <div class="container">
+                <div class="section-header reveal active">
+                    <span class="badge">FAQs</span>
+                    <h2 class="section-title" id="faqs-title">Frequently Answered Queries</h2>
+                    <p class="section-subtitle" id="faqs-subtitle">Got questions? We've compiled simple responses to clear up common administrative and scholastic doubts.</p>
+                </div>
+
+                <div class="faq-grid reveal active" id="faq-grid-container" style="margin-top: 2rem;">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact" style="padding-top: 4rem;">
+            <div class="container">
+                <div class="section-header reveal active">
+                    <span class="badge">GET IN TOUCH</span>
+                    <h2 class="section-title">Begin Your Success Journey Today</h2>
+                    <p class="section-subtitle">Drop your details below. Our academic advisor will contact you within 24 hours to book your premium counselling session.</p>
+                </div>
+
+                <div class="contact-grid" style="margin-top: 2rem;">
+                    <!-- Contact Cards -->
+                    <div class="contact-info-column reveal active">
+                        <div class="contact-card glass-card">
+                            <i class="bx bx-map-pin contact-icon"></i>
+                            <div>
+                                <h4>Academy Location</h4>
+                                <p id="contact-address">Alpha Heights, Sector 12, Academic Ring Road, New Delhi, Pin 110001</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card glass-card">
+                            <i class="bx bx-phone-call contact-icon"></i>
+                            <div>
+                                <h4>Phone Admissions</h4>
+                                <p id="contact-phone">+91 98765 43210<br>+91 11 2345 6789</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card glass-card">
+                            <i class="bx bx-envelope contact-icon"></i>
+                            <div>
+                                <h4>Email Inquiries</h4>
+                                <p id="contact-email">admissions@alphaacademy.edu<br>info@alphaacademy.edu</p>
+                            </div>
+                        </div>
+
+                        <!-- Beautiful map mock widget -->
+                        <div class="map-mock glass-card">
+                            <div class="map-header">
+                                <span class="dot red-dot"></span>
+                                <span class="dot yellow-dot"></span>
+                                <span class="dot green-dot"></span>
+                                <span class="map-title"><i class="bx bx-map"></i> Alpha Academy Campus Map</span>
+                            </div>
+                            <div class="map-graphic-body">
+                                <div class="radar-pulse"></div>
+                                <div class="academy-pin"><i class="bx bxs-school"></i></div>
+                                <span class="coordinate-text" id="contact-coordinates">Lat: 28.6139° N, Lon: 77.2090° E</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact/Inquiry Form -->
+                    <div class="contact-form-column glass-card reveal active">
+                        <h3 class="form-title">Request a Call Back</h3>
+                        <p class="form-desc">Fill out this simple form to claim your free class trial.</p>
+                        
+                        <form id="inquiry-form" novalidate>
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="form-name">Full Name *</label>
+                                    <div class="input-wrapper">
+                                        <i class="bx bx-user input-icon"></i>
+                                        <input type="text" id="form-name" placeholder="John Doe" required>
+                                    </div>
+                                    <span class="error-msg" id="name-error">Please enter your name</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-phone">Phone Number *</label>
+                                    <div class="input-wrapper">
+                                        <i class="bx bx-phone input-icon"></i>
+                                        <input type="tel" id="form-phone" placeholder="9876543210" required>
+                                    </div>
+                                    <span class="error-msg" id="phone-error">Please enter a valid 10-digit phone number</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-email">Email Address *</label>
+                                <div class="input-wrapper">
+                                    <i class="bx bx-envelope input-icon"></i>
+                                    <input type="email" id="form-email" placeholder="john@example.com" required>
+                                </div>
+                                <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-course">Interested Program *</label>
+                                <div class="input-wrapper">
+                                    <i class="bx bx-book input-icon"></i>
+                                    <select id="form-course" required>
+                                        <option value="" disabled selected>Select program track...</option>
+                                        <option value="boards-high">Class 11-12 Boards Masterclass</option>
+                                        <option value="boards-junior">Class 8-10 Foundation</option>
+                                        <option value="jee">IIT-JEE Competitive Prep</option>
+                                        <option value="neet">NEET Competitive Prep</option>
+                                        <option value="olympiad">English Olympiad & Grammar</option>
+                                    </select>
+                                </div>
+                                <span class="error-msg" id="course-error">Please select a program</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-message">Special Message / Target Exams</label>
+                                <textarea id="form-message" rows="4" placeholder="Mention target goals or any specific request..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block submit-btn" id="submit-button">
+                                <span>Submit Inquiry</span>
+                                <i class="bx bx-send icon-right"></i>
+                            </button>
+                        </form>
+
+                        <!-- Form Submission Success Dialog -->
+                        <div class="form-success-box" id="form-success-box">
+                            <i class="bx bx-check-double success-icon"></i>
+                            <h3>Inquiry Registered!</h3>
+                            <p>Thank you for reaching out. We have sent a confirmation message. An academic counsellor will contact you at <strong id="success-phone-num"></strong> shortly.</p>
+                            <button class="btn btn-secondary btn-sm" id="close-success-btn">Submit Another Inquiry</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo-area">
+                    <img src="assets/logo.png" alt="Alpha Academy Logo" class="logo-img" id="footer-logo">
+                    <span class="logo-text" id="footer-brand-text">ALPHA <span class="accent-text" id="footer-brand-accent">ACADEMY</span></span>
+                </a>
+                <p class="brand-desc">Shaping future doctors, engineers, and board toppers with structured educational programs, mock testing engines, and expert counseling.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="bx bxl-youtube"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="whats-new.html">What's New</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="materials.html">Study Material</a></li>
+                    <li><a href="finder.html">Program Finder</a></li>
+                    <li><a href="practice.html">Practice Portal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Academic Tracks</h4>
+                <ul>
+                    <li><a href="courses.html">Advanced Physics</a></li>
+                    <li><a href="courses.html">Higher Mathematics</a></li>
+                    <li><a href="courses.html">Alpha Foundation</a></li>
+                    <li><a href="courses.html">IIT-JEE Elite Prep</a></li>
+                    <li><a href="courses.html">NEET Medical Prep</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to get monthly notes, exam alerts, and educational newsletters.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your Email address" required aria-label="Email address">
+                    <button type="submit" aria-label="Subscribe"><i class="bx bx-paper-plane"></i></button>
+                </form>
+                <span class="newsletter-success" id="newsletter-success">Subscribed successfully!</span>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Alpha Academy. All Rights Reserved. Designed for premium scholastic coaching.</p>
+            <a href="index.html" class="back-to-top" id="back-to-top-btn" aria-label="Back to Top"><i class="bx bx-up-arrow-alt"></i></a>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
