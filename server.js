@@ -1187,6 +1187,35 @@ app.post('/api/admin/clear-answers', adminAuthGuard, (req, res) => {
     }
 });
 
+// Explicit routes for static HTML files to ensure reliable delivery
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+app.get('/index.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+app.get('/admin.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'admin.html'));
+});
+app.get('/contact.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'contact.html'));
+});
+app.get('/courses.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'courses.html'));
+});
+app.get('/finder.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'finder.html'));
+});
+app.get('/materials.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'materials.html'));
+});
+app.get('/practice.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'practice.html'));
+});
+app.get('/whats-new.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'whats-new.html'));
+});
+
 // Catch-all static routing
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
